@@ -8,11 +8,11 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap');
 :root{
-  --bg:#0a0a0a;--surf:#111;--surf2:#1a1a1a;--surf3:#222;
-  --bord:#2a2a2a;--bord2:#333;--text:#f0f0f0;--muted:#666;--muted2:#888;
-  --accent:#e8ff47;--accent2:#b8cc2a;
-  --blue:#4da6ff;--green:#47ff8a;--red:#ff4747;--orange:#ff8c47;--purple:#a47fff;
-  --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--disp:'Syne',sans-serif;
+--bg:#0a0a0a;--surf:#111;--surf2:#1a1a1a;--surf3:#222;
+--bord:#2a2a2a;--bord2:#333;--text:#f0f0f0;--muted:#666;--muted2:#888;
+--accent:#e8ff47;--accent2:#b8cc2a;
+--blue:#4da6ff;--green:#47ff8a;--red:#ff4747;--orange:#ff8c47;--purple:#a47fff;
+--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--disp:'Syne',sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;min-height:100vh;}
@@ -119,260 +119,258 @@ textarea.fc{resize:vertical;min-height:75px;line-height:1.6;}
 <body>
 
 <header class="site-header">
-  <div class="logo">
-    <div class="logo-mark">S</div>
-    <div>
-      <div class="logo-text">SEM Command Center</div>
-      <div class="logo-sub">Cossette Media · Tommy Dubé</div>
-    </div>
-  </div>
-  <div class="hdr-meta"><span class="dot"></span>Opérationnel · UTC-4 · CAD</div>
+<div class="logo">
+<div class="logo-mark">S</div>
+<div>
+<div class="logo-text">SEM Command Center</div>
+<div class="logo-sub">Cossette Media · Tommy Dubé</div>
+</div>
+</div>
+<div class="hdr-meta"><span class="dot"></span>Opérationnel · UTC-4 · CAD</div>
 </header>
 
 <nav class="main-nav" id="main-nav">
-  <button class="nav-tab active" data-tab="csv">📄 Générateur CSV Editor</button>
-  <button class="nav-tab" data-tab="scripts">⚙️ Scripts Google Ads</button>
-  <button class="nav-tab" data-tab="dashboard">📊 Dashboard Monitoring</button>
-  <button class="nav-tab" data-tab="rules">🤖 Règles automatisées</button>
-  <button class="nav-tab" data-tab="vertex">🚀 Architecture Vertex</button>
+<button class="nav-tab active" data-tab="csv">📄 Générateur CSV Editor</button>
+<button class="nav-tab" data-tab="scripts">⚙️ Scripts Google Ads</button>
+<button class="nav-tab" data-tab="dashboard">📊 Dashboard Monitoring</button>
+<button class="nav-tab" data-tab="rules">🤖 Règles automatisées</button>
+<button class="nav-tab" data-tab="vertex">🚀 Architecture Vertex</button>
 </nav>
 
 <div class="app-shell">
 <aside class="sidebar">
-  <span class="sb-label">Comptes</span>
-  <div class="sb-item active" data-client="saq"><span>🍷</span><span>SAQ</span><span class="sb-badge">E-com</span></div>
-  <div class="sb-item" data-client="tv"><span>📺</span><span>Télé-Québec</span><span class="sb-badge">Média</span></div>
-  <div class="sb-item" data-client="generic"><span>🏢</span><span>Template générique</span><span class="sb-badge">TPL</span></div>
-  <div class="sb-div"></div>
-  <span class="sb-label">État du compte</span>
-  <div class="sb-item"><span>🟢</span><span>Campagnes actives</span><span class="sb-badge" id="sb-active">—</span></div>
-  <div class="sb-item"><span>🔴</span><span>Alertes</span><span class="sb-badge" id="sb-alerts" style="color:var(--red)">0</span></div>
-  <div class="sb-item"><span>💰</span><span>Budget/jour</span><span class="sb-badge" id="sb-budget">—</span></div>
+<span class="sb-label">Comptes</span>
+<div class="sb-item active" data-client="saq"><span>🍷</span><span>SAQ</span><span class="sb-badge">E-com</span></div>
+<div class="sb-item" data-client="tv"><span>📺</span><span>Télé-Québec</span><span class="sb-badge">Média</span></div>
+<div class="sb-item" data-client="generic"><span>🏢</span><span>Template générique</span><span class="sb-badge">TPL</span></div>
+<div class="sb-div"></div>
+<span class="sb-label">État du compte</span>
+<div class="sb-item"><span>🟢</span><span>Campagnes actives</span><span class="sb-badge" id="sb-active">—</span></div>
+<div class="sb-item"><span>🔴</span><span>Alertes</span><span class="sb-badge" id="sb-alerts" style="color:var(--red)">0</span></div>
+<div class="sb-item"><span>💰</span><span>Budget/jour</span><span class="sb-badge" id="sb-budget">—</span></div>
 </aside>
 
 <main class="main-content">
 
 <!-- ══ PANEL CSV ══════════════════════════════ -->
 <div class="panel active" id="panel-csv">
-  <div class="sec-title">Générateur CSV — Google Ads Editor</div>
-  <div class="sec-sub" id="csv-sub">SAQ · Structure opérationnelle · Prêt à importer</div>
+<div class="sec-title">Générateur CSV — Google Ads Editor</div>
+<div class="sec-sub" id="csv-sub">SAQ · Structure opérationnelle · Prêt à importer</div>
 
-  <div class="steps" id="csv-steps">
-    <div class="step active" data-step="1"><span class="step-n">01</span><span class="step-l">Paramètres</span></div>
-    <div class="step" data-step="2"><span class="step-n">02</span><span class="step-l">Campagnes</span></div>
-    <div class="step" data-step="3"><span class="step-n">03</span><span class="step-l">Mots-clés</span></div>
-    <div class="step" data-step="4"><span class="step-n">04</span><span class="step-l">Annonces RSA</span></div>
-    <div class="step" data-step="5"><span class="step-n">05</span><span class="step-l">Export CSV</span></div>
-  </div>
+<div class="steps" id="csv-steps">
+<div class="step active" data-step="1"><span class="step-n">01</span><span class="step-l">Paramètres</span></div>
+<div class="step" data-step="2"><span class="step-n">02</span><span class="step-l">Campagnes</span></div>
+<div class="step" data-step="3"><span class="step-n">03</span><span class="step-l">Mots-clés</span></div>
+<div class="step" data-step="4"><span class="step-n">04</span><span class="step-l">Annonces RSA</span></div>
+<div class="step" data-step="5"><span class="step-n">05</span><span class="step-l">Export CSV</span></div>
+</div>
 
-  <!-- Step 1 -->
-  <div id="s1" class="csv-step">
-    <div class="card">
-      <div class="card-hdr"><div class="card-title">⚙️ Paramètres du compte</div></div>
-      <div class="card-body">
-        <div class="form-grid">
-          <div class="fg"><label>Compte cible</label>
-            <select class="fc" id="p-account">
-              <option value="saq">SAQ — E-commerce</option>
-              <option value="tv">Télé-Québec — Média</option>
-              <option value="generic">Template générique</option>
-            </select>
-          </div>
-          <div class="fg"><label>URL de base</label><input type="text" class="fc" id="p-url" value="https://www.saq.com"></div>
-          <div class="fg"><label>KPI principal</label>
-            <select class="fc" id="p-kpi">
-              <option value="roas">ROAS — E-commerce</option>
-              <option value="cpa">CPA — Acquisition</option>
-              <option value="cpl">CPL — Leads B2B</option>
-              <option value="cpm">CPM — Notoriété</option>
-            </select>
-          </div>
-          <div class="fg"><label>Budget total/jour ($CAD)</label><input type="number" class="fc" id="p-budget" value="1500"></div>
-          <div class="fg"><label>Cible ROAS (%)</label><input type="number" class="fc" id="p-roas-val" value="400"></div>
-          <div class="fg"><label>Cible CPA ($)</label><input type="number" class="fc" id="p-cpa-val" value="45"></div>
-          <div class="fg"><label>Cible CPM ($)</label><input type="number" class="fc" id="p-cpm-val" value="" placeholder="À définir"></div>
-          <div class="fg"><label>Marque FR</label><input type="text" class="fc" id="p-brand-fr" value="SAQ"></div>
-          <div class="fg"><label>Marque EN</label><input type="text" class="fc" id="p-brand-en" value="SAQ"></div>
-        </div>
-        <div class="btn-row"><button class="btn btn-p" id="btn-step2">Configurer les campagnes →</button></div>
-      </div>
-    </div>
-  </div>
+<!-- Step 1 -->
+<div id="s1" class="csv-step">
+<div class="card">
+<div class="card-hdr"><div class="card-title">⚙️ Paramètres du compte</div></div>
+<div class="card-body">
+<div class="form-grid">
+<div class="fg"><label>Compte cible</label>
+<select class="fc" id="p-account">
+<option value="saq">SAQ — E-commerce</option>
+<option value="tv">Télé-Québec — Média</option>
+<option value="generic">Template générique</option>
+</select>
+</div>
+<div class="fg"><label>URL de base</label><input type="text" class="fc" id="p-url" value="https://www.saq.com"></div>
+<div class="fg"><label>KPI principal</label>
+<select class="fc" id="p-kpi">
+<option value="roas">ROAS — E-commerce</option>
+<option value="cpa">CPA — Acquisition</option>
+<option value="cpl">CPL — Leads B2B</option>
+<option value="cpm">CPM — Notoriété</option>
+</select>
+</div>
+<div class="fg"><label>Budget total/jour ($CAD)</label><input type="number" class="fc" id="p-budget" value="1500"></div>
+<div class="fg"><label>Cible ROAS (%)</label><input type="number" class="fc" id="p-roas-val" value="400"></div>
+<div class="fg"><label>Cible CPA ($)</label><input type="number" class="fc" id="p-cpa-val" value="45"></div>
+<div class="fg"><label>Cible CPM ($)</label><input type="number" class="fc" id="p-cpm-val" value="" placeholder="À définir"></div>
+<div class="fg"><label>Marque FR</label><input type="text" class="fc" id="p-brand-fr" value="SAQ"></div>
+<div class="fg"><label>Marque EN</label><input type="text" class="fc" id="p-brand-en" value="SAQ"></div>
+</div>
+<div class="btn-row"><button class="btn btn-p" id="btn-step2">Configurer les campagnes →</button></div>
+</div>
+</div>
+</div>
 
-  <!-- Step 2 -->
-  <div id="s2" class="csv-step" style="display:none">
-    <div class="card">
-      <div class="card-hdr"><div class="card-title">📋 Structure des campagnes</div></div>
-      <div class="card-body" style="padding:0;overflow-x:auto">
-        <table class="dt"><thead><tr>
-          <th>Campagne</th><th>Type</th><th>Lang.</th><th>Budget/j</th><th>Stratégie</th><th>Cible</th><th>Note</th>
-        </tr></thead><tbody id="camp-tbody"></tbody></table>
-      </div>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-s" id="btn-back1">← Retour</button>
-      <button class="btn btn-p" id="btn-step3">Configurer les mots-clés →</button>
-    </div>
-  </div>
+<!-- Step 2 -->
+<div id="s2" class="csv-step" style="display:none">
+<div class="card">
+<div class="card-hdr"><div class="card-title">📋 Structure des campagnes</div></div>
+<div class="card-body" style="padding:0;overflow-x:auto">
+<table class="dt"><thead><tr>
+<th>Campagne</th><th>Type</th><th>Lang.</th><th>Budget/j</th><th>Stratégie</th><th>Cible</th><th>Note</th>
+</tr></thead><tbody id="camp-tbody"></tbody></table>
+</div>
+</div>
+<div class="btn-row">
+<button class="btn btn-s" id="btn-back1">← Retour</button>
+<button class="btn btn-p" id="btn-step3">Configurer les mots-clés →</button>
+</div>
+</div>
 
-  <!-- Step 3 -->
-  <div id="s3" class="csv-step" style="display:none">
-    <div class="card">
-      <div class="card-hdr"><div class="card-title">🔑 Mots-clés par groupe d'annonces</div></div>
-      <div class="card-body">
-        <div class="alert al-i">ℹ️ Mots-clés pré-générés selon le compte sélectionné. Modifier directement avant export.</div>
-        <div id="kw-editor"></div>
-      </div>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-s" id="btn-back2">← Retour</button>
-      <button class="btn btn-p" id="btn-step4">Configurer les annonces →</button>
-    </div>
-  </div>
+<!-- Step 3 -->
+<div id="s3" class="csv-step" style="display:none">
+<div class="card">
+<div class="card-hdr"><div class="card-title">🔑 Mots-clés par groupe d'annonces</div></div>
+<div class="card-body">
+<div class="alert al-i">ℹ️ Mots-clés pré-générés selon le compte sélectionné. Modifier directement avant export.</div>
+<div id="kw-editor"></div>
+</div>
+</div>
+<div class="btn-row">
+<button class="btn btn-s" id="btn-back2">← Retour</button>
+<button class="btn btn-p" id="btn-step4">Configurer les annonces →</button>
+</div>
+</div>
 
-  <!-- Step 4 -->
-  <div id="s4" class="csv-step" style="display:none">
-    <div class="card">
-      <div class="card-hdr"><div class="card-title">📝 Annonces RSA</div></div>
-      <div class="card-body">
-        <div class="alert al-w">⚠️ Headlines ≤ 30 car. · Descriptions ≤ 90 car. · Compteur en temps réel</div>
-        <div id="rsa-editor"></div>
-      </div>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-s" id="btn-back3">← Retour</button>
-      <button class="btn btn-p" id="btn-step5">Générer le CSV →</button>
-    </div>
-  </div>
+<!-- Step 4 -->
+<div id="s4" class="csv-step" style="display:none">
+<div class="card">
+<div class="card-hdr"><div class="card-title">📝 Annonces RSA</div></div>
+<div class="card-body">
+<div class="alert al-w">⚠️ Headlines ≤ 30 car. · Descriptions ≤ 90 car. · Compteur en temps réel</div>
+<div id="rsa-editor"></div>
+</div>
+</div>
+<div class="btn-row">
+<button class="btn btn-s" id="btn-back3">← Retour</button>
+<button class="btn btn-p" id="btn-step5">Générer le CSV →</button>
+</div>
+</div>
 
-  <!-- Step 5 -->
-  <div id="s5" class="csv-step" style="display:none">
-    <div class="kpi-grid" id="csv-kpis"></div>
-    <div class="card">
-      <div class="card-hdr">
-        <div class="card-title">📄 CSV prêt — Copier ou télécharger</div>
-        <div style="display:flex;gap:5px">
-          <button class="btn btn-sm btn-s" id="btn-copy-csv">📋 Copier</button>
-          <button class="btn btn-sm btn-p" id="btn-dl-csv">⬇ Télécharger .csv</button>
-        </div>
-      </div>
-      <div class="card-body" style="padding:0"><div class="out-area" id="csv-out"></div></div>
-    </div>
-    <div class="card">
-      <div class="card-hdr"><div class="card-title">📋 Guide d'import — Google Ads Editor</div></div>
-      <div class="card-body">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px">
-          <div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 1</div><div style="font-size:11px;font-weight:600;margin-bottom:2px">Ouvrir Editor</div><div style="font-size:10px;color:var(--muted2)">Google Ads Editor → sélectionner le compte</div></div>
-          <div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 2</div><div style="font-size:11px;font-weight:600;margin-bottom:2px">Télécharger</div><div style="font-size:10px;color:var(--muted2)">Account → Download latest changes</div></div>
-          <div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 3</div><div style="font-size:11px;font-weight:600;margin-bottom:2px">Importer</div><div style="font-size:10px;color:var(--muted2)">File → Import → From file → .csv</div></div>
-          <div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 4</div><div style="font-size:11px;font-weight:600;margin-bottom:2px">Valider</div><div style="font-size:10px;color:var(--muted2)">Process → Check changes → Corriger erreurs</div></div>
-          <div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 5</div><div style="font-size:11px;font-weight:600;margin-bottom:2px">Publier</div><div style="font-size:10px;color:var(--muted2)">Keep changes → Post to Google Ads</div></div>
-        </div>
-        <div class="alert al-w" style="margin-top:10px">⚠️ Toutes les campagnes sont générées en statut <strong>PAUSED</strong>. Activer manuellement après vérification.</div>
-      </div>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-s" id="btn-back4">← Retour</button>
-      <button class="btn btn-p" id="btn-restart">🔄 Recommencer</button>
-    </div>
-  </div>
+<!-- Step 5 -->
+<div id="s5" class="csv-step" style="display:none">
+<div class="kpi-grid" id="csv-kpis"></div>
+<div class="card">
+<div class="card-hdr">
+<div class="card-title">📄 CSV prêt — Copier ou télécharger</div>
+<div style="display:flex;gap:5px">
+<button class="btn btn-sm btn-s" id="btn-copy-csv">📋 Copier</button>
+<button class="btn btn-sm btn-p" id="btn-dl-csv">⬇ Télécharger .csv</button>
+</div>
+</div>
+<div class="card-body" style="padding:0"><div class="out-area" id="csv-out"></div></div>
+</div>
+<div class="card">
+<div class="card-hdr"><div class="card-title">📋 Guide d'import — Google Ads Editor</div></div>
+<div class="card-body">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px">
+<div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 1</div><div style="font-size:11px;font-weight:600;margin-bottom:2px">Ouvrir Editor</div><div style="font-size:10px;color:var(--muted2)">Google Ads Editor → sélectionner le compte</div></div>
+<div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 2</div><div style="font-size:11px;font-weight:600;margin-bottom:2px">Télécharger</div><div style="font-size:10px;color:var(--muted2)">Account → Download latest changes</div></div>
+<div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 3</div><div style="font-size:11px;font-weight:600;margin-bottom:2px">Importer</div><div style="font-size:10px;color:var(--muted2)">File → Import → From file → .csv</div></div>
+<div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 4</div><div style="font-size:11px;font-weight:600;margin-bottom:2px">Valider</div><div style="font-size:10px;color:var(--muted2)">Process → Check changes → Corriger erreurs</div></div>
+<div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 5</div><div style="font-size:11px;font-weight:600;margin-bottom:2px">Publier</div><div style="font-size:10px;color:var(--muted2)">Keep changes → Post to Google Ads</div></div>
+</div>
+<div class="alert al-w" style="margin-top:10px">⚠️ Toutes les campagnes sont générées en statut <strong>PAUSED</strong>. Activer manuellement après vérification.</div>
+</div>
+</div>
+<div class="btn-row">
+<button class="btn btn-s" id="btn-back4">← Retour</button>
+<button class="btn btn-p" id="btn-restart">🔄 Recommencer</button>
+</div>
+</div>
 </div>
 
 <!-- ══ PANEL SCRIPTS ══════════════════════════ -->
 <div class="panel" id="panel-scripts">
-  <div class="sec-title">Scripts Google Ads</div>
-  <div class="sec-sub">5 scripts · 3 niveaux · Tools → Bulk Actions → Scripts</div>
+<div class="sec-title">Scripts Google Ads</div>
+<div class="sec-sub">5 scripts · 3 niveaux · Tools → Bulk Actions → Scripts</div>
 
-  <div class="card" style="margin-bottom:10px;border-left:3px solid var(--accent)">
-    <div class="card-hdr" id="guide-hdr" style="cursor:pointer">
-      <div class="card-title">📋 Comment intégrer — Guide pas à pas</div>
-      <span id="guide-toggle" style="font-size:11px;color:var(--muted)">▼ Afficher</span>
-    </div>
-    <div class="card-body" id="guide-body" style="display:none">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px">
-        <div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 1</div><div style="font-size:11px;font-weight:600">Ouvrir Google Ads</div><div style="font-size:10px;color:var(--muted2)">Tools → Bulk Actions → Scripts → + New script</div></div>
-        <div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 2</div><div style="font-size:11px;font-weight:600">Configurer ici</div><div style="font-size:10px;color:var(--muted2)">Choisir le script → remplir les champs → niveau → Générer</div></div>
-        <div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 3</div><div style="font-size:11px;font-weight:600">Copier + Coller</div><div style="font-size:10px;color:var(--muted2)">Bouton Copier → coller dans Google Ads → Authorize</div></div>
-        <div style="background:var(--surf2);border:1px solid rgba(255,140,71,.4);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--orange);margin-bottom:3px">ÉTAPE 4 — CRITIQUE</div><div style="font-size:11px;font-weight:600">Preview TOUJOURS</div><div style="font-size:10px;color:var(--muted2)">Preview avant Run. Zéro erreur rouge = bon.</div></div>
-        <div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 5</div><div style="font-size:11px;font-weight:600">Save + Schedule</div><div style="font-size:10px;color:var(--muted2)">Save → Schedule → fréquence recommandée</div></div>
-        <div style="background:var(--surf2);border:1px solid rgba(71,255,138,.3);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--green);margin-bottom:3px">RÉSULTAT</div><div style="font-size:11px;font-weight:600">Emails automatiques</div><div style="font-size:10px;color:var(--muted2)">Emails + logs Sheet. Niv.2+ agit dans le compte.</div></div>
-      </div>
-      <div style="background:rgba(255,140,71,.08);border:1px solid rgba(255,140,71,.25);border-radius:4px;padding:9px;font-size:11px;color:var(--orange)">⚠️ Ordre : Jour 1 → Budget Monitor · Jour 2 → Anomaly · Sem.2 → Search Terms + Quality + PMax. Commencer en Niv.1.</div>
-    </div>
-  </div>
+<div class="card" style="margin-bottom:10px;border-left:3px solid var(--accent)">
+<div class="card-hdr" id="guide-hdr" style="cursor:pointer">
+<div class="card-title">📋 Comment intégrer — Guide pas à pas</div>
+<span id="guide-toggle" style="font-size:11px;color:var(--muted)">▼ Afficher</span>
+</div>
+<div class="card-body" id="guide-body" style="display:none">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px">
+<div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 1</div><div style="font-size:11px;font-weight:600">Ouvrir Google Ads</div><div style="font-size:10px;color:var(--muted2)">Tools → Bulk Actions → Scripts → + New script</div></div>
+<div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 2</div><div style="font-size:11px;font-weight:600">Configurer ici</div><div style="font-size:10px;color:var(--muted2)">Choisir le script → remplir les champs → niveau → Générer</div></div>
+<div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 3</div><div style="font-size:11px;font-weight:600">Copier + Coller</div><div style="font-size:10px;color:var(--muted2)">Bouton Copier → coller dans Google Ads → Authorize</div></div>
+<div style="background:var(--surf2);border:1px solid rgba(255,140,71,.4);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--orange);margin-bottom:3px">ÉTAPE 4 — CRITIQUE</div><div style="font-size:11px;font-weight:600">Preview TOUJOURS</div><div style="font-size:10px;color:var(--muted2)">Preview avant Run. Zéro erreur rouge = bon.</div></div>
+<div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--accent);margin-bottom:3px">ÉTAPE 5</div><div style="font-size:11px;font-weight:600">Save + Schedule</div><div style="font-size:10px;color:var(--muted2)">Save → Schedule → fréquence recommandée</div></div>
+<div style="background:var(--surf2);border:1px solid rgba(71,255,138,.3);border-radius:4px;padding:10px"><div style="font-family:var(--mono);font-size:9px;color:var(--green);margin-bottom:3px">RÉSULTAT</div><div style="font-size:11px;font-weight:600">Emails automatiques</div><div style="font-size:10px;color:var(--muted2)">Emails + logs Sheet. Niv.2+ agit dans le compte.</div></div>
+</div>
+<div style="background:rgba(255,140,71,.08);border:1px solid rgba(255,140,71,.25);border-radius:4px;padding:9px;font-size:11px;color:var(--orange)">⚠️ Ordre : Jour 1 → Budget Monitor · Jour 2 → Anomaly · Sem.2 → Search Terms + Quality + PMax. Commencer en Niv.1.</div>
+</div>
+</div>
 
-  <div class="card" style="margin-bottom:10px">
-    <div class="card-body" style="padding:10px 14px">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <span style="font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Niveau global :</span>
-        <button class="btn btn-sm btn-p" id="gbtn-1">Niv. 1 — Observe</button>
-        <button class="btn btn-sm btn-s" id="gbtn-2">Niv. 2 — Agit (sûr)</button>
-        <button class="btn btn-sm btn-s" id="gbtn-3">Niv. 3 — Agit tout</button>
-        <span style="font-size:10px;color:var(--muted2)" id="ndesc-global">Email + log Sheet. Aucune modification.</span>
-      </div>
-    </div>
-  </div>
+<div class="card" style="margin-bottom:10px">
+<div class="card-body" style="padding:10px 14px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<span style="font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Niveau global :</span>
+<button class="btn btn-sm btn-p" id="gbtn-1">Niv. 1 — Observe</button>
+<button class="btn btn-sm btn-s" id="gbtn-2">Niv. 2 — Agit (sûr)</button>
+<button class="btn btn-sm btn-s" id="gbtn-3">Niv. 3 — Agit tout</button>
+<span style="font-size:10px;color:var(--muted2)" id="ndesc-global">Email + log Sheet. Aucune modification.</span>
+</div>
+</div>
+</div>
 
-  <div class="itabs" id="script-tabs">
-    <button class="itab active" data-script="budget">💰 Budget Monitor</button>
-    <button class="itab" data-script="anomaly">🔔 Anomaly Detector</button>
-    <button class="itab" data-script="searchterms">🔍 Search Terms</button>
-    <button class="itab" data-script="quality">⭐ Quality Score</button>
-    <button class="itab" data-script="pmax">⚡ PMax Monitor</button>
-  </div>
-  <div id="scripts-content"></div>
+<div class="itabs" id="script-tabs">
+<button class="itab active" data-script="budget">💰 Budget Monitor</button>
+<button class="itab" data-script="anomaly">🔔 Anomaly Detector</button>
+<button class="itab" data-script="searchterms">🔍 Search Terms</button>
+<button class="itab" data-script="quality">⭐ Quality Score</button>
+<button class="itab" data-script="pmax">⚡ PMax Monitor</button>
+</div>
+<div id="scripts-content"></div>
 </div>
 <!-- ══ PANEL DASHBOARD ════════════════════════ -->
 <div class="panel" id="panel-dashboard">
-  <div class="sec-title">Dashboard Monitoring</div>
-  <div style="background:rgba(255,180,0,.12);border:1px solid rgba(255,180,0,.5);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;line-height:1.5">
-    ⚠️ <strong>CONCEPT — données simulées à des fins de démonstration.</strong> Ce tableau de bord n'est pas connecté aux comptes. Le monitoring réel s'exécute nativement dans Google Ads via les 5 scripts (onglet <strong>Scripts Google Ads</strong>) — courriels d'alerte et journaux Google Sheets en production depuis le 26 juin 2026.
-  </div>
-  <div class="sec-sub">Simulation temps réel · Connecter à l'API Google Ads pour données live</div>
-  <div class="kpi-grid">
-    <div class="kpi-c"><div class="kpi-l">Dépense mois</div><div class="kpi-v kv-a" id="d-spend">—</div><div class="kpi-sub">vs budget</div></div>
-    <div class="kpi-c"><div class="kpi-l">CPA moyen</div><div class="kpi-v kv-g" id="d-cpa">—</div><div class="kpi-sub">cible $45</div></div>
-    <div class="kpi-c"><div class="kpi-l">ROAS compte</div><div class="kpi-v kv-g" id="d-roas">—</div><div class="kpi-sub">cible 400%</div></div>
-    <div class="kpi-c"><div class="kpi-l">IS Brand</div><div class="kpi-v kv-r" id="d-is">—</div><div class="kpi-sub">cible ≥ 90%</div></div>
-    <div class="kpi-c"><div class="kpi-l">Alertes actives</div><div class="kpi-v kv-r" id="d-alerts">0</div><div class="kpi-sub">action requise</div></div>
-    <div class="kpi-c"><div class="kpi-l">En apprentissage</div><div class="kpi-v kv-a" id="d-learn">—</div><div class="kpi-sub">PMax + SB</div></div>
-  </div>
-  <div class="card">
-    <div class="card-hdr">
-      <div class="card-title">🚨 Centre d'alertes</div>
-      <div style="display:flex;gap:5px">
-        <button class="btn btn-sm btn-s" id="btn-sim">🔄 Simuler alertes</button>
-        <button class="btn btn-sm btn-s" id="btn-clear">✓ Acquitter tout</button>
-      </div>
-    </div>
-    <div style="overflow-x:auto"><table class="dt"><thead><tr><th>Sév.</th><th>Campagne</th><th>Métrique</th><th>Valeur</th><th>Seuil</th><th>Action</th><th>Il y a</th></tr></thead><tbody id="alerts-tbody"><tr><td colspan="7" style="text-align:center;padding:18px;color:var(--muted)">Cliquer "Simuler alertes"</td></tr></tbody></table></div>
-  </div>
-  <div class="card">
-    <div class="card-hdr"><div class="card-title">📈 Performance hebdomadaire</div></div>
-    <div style="overflow-x:auto"><table class="dt"><thead><tr><th>Campagne</th><th>Type</th><th>Dépense 7j</th><th>Conv.</th><th>CPA</th><th>ROAS</th><th>IS</th><th>Statut</th></tr></thead><tbody id="perf-tbody"><tr><td colspan="8" style="text-align:center;padding:18px;color:var(--muted)">Simuler les alertes pour voir les données</td></tr></tbody></table></div>
-  </div>
+<div class="sec-title">Dashboard Monitoring</div>
+<div class="sec-sub">Simulation temps réel · Connecter à l'API Google Ads pour données live</div>
+<div class="alert al-w" style="margin-bottom:14px;font-weight:600">⚠️ DONNÉES SIMULÉES — DÉMO UNIQUEMENT. Aucun chiffre de ce panneau ne provient d'un compte réel. La connexion API (Phase Vertex) remplacera cette simulation.</div>
+<div class="kpi-grid">
+<div class="kpi-c"><div class="kpi-l">Dépense mois</div><div class="kpi-v kv-a" id="d-spend">—</div><div class="kpi-sub">vs budget</div></div>
+<div class="kpi-c"><div class="kpi-l">CPA moyen</div><div class="kpi-v kv-g" id="d-cpa">—</div><div class="kpi-sub">cible $45</div></div>
+<div class="kpi-c"><div class="kpi-l">ROAS compte</div><div class="kpi-v kv-g" id="d-roas">—</div><div class="kpi-sub">cible 400%</div></div>
+<div class="kpi-c"><div class="kpi-l">IS Brand</div><div class="kpi-v kv-r" id="d-is">—</div><div class="kpi-sub">cible ≥ 90%</div></div>
+<div class="kpi-c"><div class="kpi-l">Alertes actives</div><div class="kpi-v kv-r" id="d-alerts">0</div><div class="kpi-sub">action requise</div></div>
+<div class="kpi-c"><div class="kpi-l">En apprentissage</div><div class="kpi-v kv-a" id="d-learn">—</div><div class="kpi-sub">PMax + SB</div></div>
+</div>
+<div class="card">
+<div class="card-hdr">
+<div class="card-title">🚨 Centre d'alertes</div>
+<div style="display:flex;gap:5px">
+<button class="btn btn-sm btn-s" id="btn-sim">🔄 Simuler alertes</button>
+<button class="btn btn-sm btn-s" id="btn-clear">✓ Acquitter tout</button>
+</div>
+</div>
+<div style="overflow-x:auto"><table class="dt"><thead><tr><th>Sév.</th><th>Campagne</th><th>Métrique</th><th>Valeur</th><th>Seuil</th><th>Action</th><th>Il y a</th></tr></thead><tbody id="alerts-tbody"><tr><td colspan="7" style="text-align:center;padding:18px;color:var(--muted)">Cliquer "Simuler alertes"</td></tr></tbody></table></div>
+</div>
+<div class="card">
+<div class="card-hdr"><div class="card-title">📈 Performance hebdomadaire</div></div>
+<div style="overflow-x:auto"><table class="dt"><thead><tr><th>Campagne</th><th>Type</th><th>Dépense 7j</th><th>Conv.</th><th>CPA</th><th>ROAS</th><th>IS</th><th>Statut</th></tr></thead><tbody id="perf-tbody"><tr><td colspan="8" style="text-align:center;padding:18px;color:var(--muted)">Simuler les alertes pour voir les données</td></tr></tbody></table></div>
+</div>
 </div>
 
 <!-- ══ PANEL RULES ════════════════════════════ -->
 <div class="panel" id="panel-rules">
-  <div class="sec-title">Règles automatisées Google Ads</div>
-  <div class="sec-sub">Règles natives · Tools → Automated Rules · Aucun code requis</div>
-  <div class="alert al-i">ℹ️ Créer ces règles directement dans Google Ads. Copier les conditions et actions ci-dessous.</div>
-  <div id="rules-list"></div>
+<div class="sec-title">Règles automatisées Google Ads</div>
+<div class="sec-sub">Règles natives · Tools → Automated Rules · Aucun code requis</div>
+<div class="alert al-i">ℹ️ Créer ces règles directement dans Google Ads. Copier les conditions et actions ci-dessous.</div>
+<div id="rules-list"></div>
 </div>
 
 <!-- ══ PANEL VERTEX ═══════════════════════════ -->
 <div class="panel" id="panel-vertex">
-  <div class="sec-title">Architecture Vertex AI — Phase 2</div>
-  <div class="sec-sub">Plan Google Cloud · API Google Ads + Vertex AI + BigQuery</div>
-  <div id="vertex-phases"></div>
-  <div class="card">
-    <div class="card-hdr">
-      <div class="card-title">🐍 Code Python — Export API Google Ads → BigQuery</div>
-      <button class="btn btn-sm btn-s" id="btn-copy-vertex">📋 Copier</button>
-    </div>
-    <div class="card-body" style="padding:0"><div class="code-blk" id="vertex-code"></div></div>
-  </div>
+<div class="sec-title">Architecture Vertex AI — Phase 2</div>
+<div class="sec-sub">Plan Google Cloud · API Google Ads + Vertex AI + BigQuery</div>
+<div id="vertex-phases"></div>
+<div class="card">
+<div class="card-hdr">
+<div class="card-title">🐍 Code Python — Export API Google Ads → BigQuery</div>
+<button class="btn btn-sm btn-s" id="btn-copy-vertex">📋 Copier</button>
+</div>
+<div class="card-body" style="padding:0"><div class="code-blk" id="vertex-code"></div></div>
+</div>
 </div>
 
 </main>
@@ -386,96 +384,96 @@ textarea.fc{resize:vertical;min-height:75px;line-height:1.6;}
 // DATA
 // ══════════════════════════════════════════════════
 const CLIENTS = {
-  saq:{name:'SAQ',url:'https://www.saq.com',kpi:'roas',budget:3170,roas:400,cpa:45,cpm:null,brandFR:'SAQ',brandEN:'SAQ',active:12,budgetLabel:'$3 170/j',
-    campaigns:[
-      {name:'sem-brand | generique | FR | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'FR',budget:100,strategy:'Target Impression Share',target:'95% Top Abs.',fix:'Était en Max Clics → corrigé'},
-      {name:'sem-brand | generique | EN | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'EN',budget:100,strategy:'Target Impression Share',target:'95% Top Abs.',fix:'Était en Max Clics → corrigé'},
-      {name:'sem-non-brand-vins | vins | FR | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'FR',budget:400,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:'Budget augmenté — était Limited by budget'},
-      {name:'sem-non-brand-vins | vins | EN | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'EN',budget:400,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:'Budget augmenté'},
-      {name:'sem-non-brand-spiritueux | spiritueux | FR | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'FR',budget:300,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:'Budget augmenté'},
-      {name:'sem-non-brand-spiritueux | spiritueux | EN | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'EN',budget:300,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:'Budget augmenté'},
-      {name:'shopping-fea | faible-en-alcool | FR-EN | QC | Shopping | CVN | always-on-2025-2026',type:'Shopping',lang:'FR+EN',budget:250,strategy:'Target ROAS',target:'tROAS 3600%',customTarget:3600,fix:'Conv. Rate 33% → tROAS activé'},
-      {name:'pmax-generique | campagne-estivale | FR | QC | P-MAX | CNS | campagne-estivale-2026-2027',type:'Performance Max',lang:'FR',budget:743,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:'Asset groups à améliorer — OptScore 58%'},
-      {name:'pmax-generique | campagne-estivale | EN | QC | P-MAX | CNS | campagne-estivale-2026-2027',type:'Performance Max',lang:'EN',budget:127,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:'Asset groups distincts requis'},
-      {name:'pmax-generique | nouvel-arrivage | FR | QC | P-MAX | CNS | always-on-2026-2027',type:'Performance Max',lang:'FR',budget:80,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:'En apprentissage — ne pas modifier 14j'},
-      {name:'pmax-generique | nouvel-arrivage | EN | QC | P-MAX | CNS | always-on-2026-2027',type:'Performance Max',lang:'EN',budget:70,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:'En apprentissage'},
-      {name:'sem-non-brand-cocktails | cocktails | FR | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'FR',budget:300,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:'Budget augmenté'},
-    ]
-  },
-  tv:{name:'Télé-Québec',url:'https://www.telequebec.tv',kpi:'cpm',budget:4276,roas:0,cpa:5,cpm:null,brandFR:'Télé-Québec',brandEN:'Tele-Quebec',active:6,budgetLabel:'$4 276/j',
-    campaigns:[
-      {name:'Tele-Qc - Brand - I-1CA-MS-001 - FR',type:'Search',lang:'FR',budget:37.5,strategy:'Target Impression Share',target:'95% Top Abs.',fix:'Était en Max Clics → corrigé'},
-      {name:'Tele-QC - Générique Jeunesse - I-1CA-MS-001',type:'Search',lang:'FR',budget:31.25,strategy:'Maximize Conversions',target:'Corriger tracking 235%',fix:'CRITIQUE: Conv. rate 235% = tag brisé'},
-      {name:'OTT - Mode Visionnement - I-1CA-MS-001 - FR',type:'Search',lang:'FR',budget:62.5,strategy:'Maximize Conversions (Target CPA)',target:'tCPA $5',fix:'OptScore 37% → revoir groupes'},
-      {name:'Top cornichon - Vues de vidéos',type:'Video',lang:'FR',budget:1500,strategy:'Target CPV',target:'VTR > 35%',fix:'Mesurer visite site post-vue'},
-      {name:'La mascotte du chaos - YouTube Series',type:'Video',lang:'FR',budget:2500,strategy:'Target CPV',target:'VTR > 35%',fix:'$2 500/j — valider attribution'},
-      {name:'Demand-Gen campagne fêtes 2025',type:'Demand Gen',lang:'FR',budget:145,strategy:'Target CPC',target:'CPA < $5',fix:'Excellents résultats → augmenter budget'},
-    ]
-  },
-  generic:{name:'Client générique',url:'https://www.client.com',kpi:'cpa',budget:500,roas:0,cpa:60,cpm:null,brandFR:'[Marque FR]',brandEN:'[Brand EN]',active:7,budgetLabel:'$500/j',
-    campaigns:[
-      {name:'Brand | Search | FR | [Marque] | always-on',type:'Search',lang:'FR',budget:37.5,strategy:'Target Impression Share',target:'95% Top Abs.',fix:''},
-      {name:'Brand | Search | EN | [Brand] | always-on',type:'Search',lang:'EN',budget:37.5,strategy:'Target Impression Share',target:'95% Top Abs.',fix:''},
-      {name:'Non-Brand | Search | FR | Génériques | always-on',type:'Search',lang:'FR',budget:112.5,strategy:'Maximize Conversion Value',target:'tROAS selon données',fix:''},
-      {name:'Non-Brand | Search | EN | Generic | always-on',type:'Search',lang:'EN',budget:112.5,strategy:'Maximize Conversion Value',target:'tROAS selon données',fix:''},
-      {name:'Performance Max | FR+EN | always-on',type:'Performance Max',lang:'FR+EN',budget:150,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:''},
-      {name:'RLSA | Search | FR | Remarketing | always-on',type:'Search',lang:'FR',budget:25,strategy:'Maximize Conversions',target:'tCPA -30% vs non-brand',needsManualTarget:true,fix:''},
-      {name:'RLSA | Search | EN | Remarketing | always-on',type:'Search',lang:'EN',budget:25,strategy:'Maximize Conversions',target:'tCPA -30% vs non-brand',needsManualTarget:true,fix:''},
-    ]
-  }
+saq:{name:'SAQ',url:'https://www.saq.com',kpi:'roas',budget:3170,roas:400,cpa:45,cpm:null,brandFR:'SAQ',brandEN:'SAQ',active:12,budgetLabel:'$3 170/j',
+campaigns:[
+{name:'sem-brand | generique | FR | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'FR',budget:100,strategy:'Target Impression Share',target:'95% Top Abs.',fix:''},
+{name:'sem-brand | generique | EN | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'EN',budget:100,strategy:'Target Impression Share',target:'95% Top Abs.',fix:''},
+{name:'sem-non-brand-vins | vins | FR | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'FR',budget:400,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:''},
+{name:'sem-non-brand-vins | vins | EN | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'EN',budget:400,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:''},
+{name:'sem-non-brand-spiritueux | spiritueux | FR | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'FR',budget:300,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:''},
+{name:'sem-non-brand-spiritueux | spiritueux | EN | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'EN',budget:300,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:''},
+{name:'shopping-fea | faible-en-alcool | FR-EN | QC | Shopping | CVN | always-on-2025-2026',type:'Shopping',lang:'FR+EN',budget:60,strategy:'Target ROAS',target:'tROAS 100%',customTarget:100,fix:''},
+{name:'pmax-generique | campagne-estivale | FR | QC | P-MAX | CNS | campagne-estivale-2026-2027',type:'Performance Max',lang:'FR',budget:743,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:''},
+{name:'pmax-generique | campagne-estivale | EN | QC | P-MAX | CNS | campagne-estivale-2026-2027',type:'Performance Max',lang:'EN',budget:127,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:''},
+{name:'pmax-generique | nouvel-arrivage | FR | QC | P-MAX | CNS | always-on-2026-2027',type:'Performance Max',lang:'FR',budget:80,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:''},
+{name:'pmax-generique | nouvel-arrivage | EN | QC | P-MAX | CNS | always-on-2026-2027',type:'Performance Max',lang:'EN',budget:70,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:''},
+{name:'sem-non-brand-cocktails | cocktails | FR | QC | SEM | CVN | always-on-2025-2026',type:'Search',lang:'FR',budget:300,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:''},
+]
+},
+tv:{name:'Télé-Québec',url:'https://www.telequebec.tv',kpi:'cpm',budget:4276,roas:0,cpa:5,cpm:null,brandFR:'Télé-Québec',brandEN:'Tele-Quebec',active:6,budgetLabel:'$4 276/j',
+campaigns:[
+{name:'Tele-Qc - Brand - I-1CA-MS-001 - FR',type:'Search',lang:'FR',budget:37.5,strategy:'Target Impression Share',target:'95% Top Abs.',fix:''},
+{name:'Tele-QC - Générique Jeunesse - I-1CA-MS-001',type:'Search',lang:'FR',budget:31.25,strategy:'Maximize Conversions',target:'Corriger tracking 235%',fix:''},
+{name:'OTT - Mode Visionnement - I-1CA-MS-001 - FR',type:'Search',lang:'FR',budget:62.5,strategy:'Maximize Conversions (Target CPA)',target:'tCPA $5',fix:''},
+{name:'Top cornichon - Vues de vidéos',type:'Video',lang:'FR',budget:1500,strategy:'Target CPV',target:'VTR > 35%',fix:''},
+{name:'La mascotte du chaos - YouTube Series',type:'Video',lang:'FR',budget:2500,strategy:'Target CPV',target:'VTR > 35%',fix:''},
+{name:'Demand-Gen campagne fêtes 2025',type:'Demand Gen',lang:'FR',budget:145,strategy:'Target CPC',target:'CPA < $5',fix:''},
+]
+},
+generic:{name:'Client générique',url:'https://www.client.com',kpi:'cpa',budget:500,roas:0,cpa:60,cpm:null,brandFR:'[Marque FR]',brandEN:'[Brand EN]',active:7,budgetLabel:'$500/j',
+campaigns:[
+{name:'Brand | Search | FR | [Marque] | always-on',type:'Search',lang:'FR',budget:37.5,strategy:'Target Impression Share',target:'95% Top Abs.',fix:''},
+{name:'Brand | Search | EN | [Brand] | always-on',type:'Search',lang:'EN',budget:37.5,strategy:'Target Impression Share',target:'95% Top Abs.',fix:''},
+{name:'Non-Brand | Search | FR | Génériques | always-on',type:'Search',lang:'FR',budget:112.5,strategy:'Maximize Conversion Value',target:'tROAS selon données',fix:''},
+{name:'Non-Brand | Search | EN | Generic | always-on',type:'Search',lang:'EN',budget:112.5,strategy:'Maximize Conversion Value',target:'tROAS selon données',fix:''},
+{name:'Performance Max | FR+EN | always-on',type:'Performance Max',lang:'FR+EN',budget:150,strategy:'Maximize Conversion Value',target:'tROAS 400%',fix:''},
+{name:'RLSA | Search | FR | Remarketing | always-on',type:'Search',lang:'FR',budget:25,strategy:'Maximize Conversions',target:'tCPA -30% vs non-brand',needsManualTarget:true,fix:''},
+{name:'RLSA | Search | EN | Remarketing | always-on',type:'Search',lang:'EN',budget:25,strategy:'Maximize Conversions',target:'tCPA -30% vs non-brand',needsManualTarget:true,fix:''},
+]
+}
 };
 
 const KW={
-  saq:{
-    'Brand FR':{kws:'[SAQ]\n[SAQ.com]\n[Société des alcools]\n"SAQ livraison"\n"SAQ boutique en ligne"',match:'Exact / Expression'},
-    'Brand EN':{kws:'[SAQ]\n[SAQ.com]\n[Quebec liquor]\n"SAQ delivery"\n"SAQ online store"',match:'Exact / Expression'},
-    'Vins FR':{kws:'"acheter vin rouge québec"\n"vin blanc livraison"\n[commander vin en ligne]\n"meilleur vin moins de 20$"\n"vin importation privée"',match:'Expression / Exact'},
-    'Vins EN':{kws:'"buy red wine Quebec"\n"white wine delivery Quebec"\n[order wine online]\n"best wine under $20"\n"private import wine"',match:'Expression / Exact'},
-    'Spiritueux FR':{kws:'"acheter whisky québec"\n"rhum livraison rapide"\n[gin artisanal québec]\n"vodka premium en ligne"',match:'Expression / Exact'},
-    'Spiritueux EN':{kws:'"buy whisky quebec"\n"rum fast delivery"\n[artisanal gin quebec]\n"premium vodka online"',match:'Expression / Exact'},
-    'Cocktails FR':{kws:'"recette cocktail maison"\n"ingrédients mojito"\n[sirop simple recette]',match:'Expression'},
-    'Négatifs globaux':{kws:'gratuit\nrecette\nwikipedia\nfaire soi-même\nalcool maison',match:'Négatif large'},
-  },
-  tv:{
-    'Brand FR':{kws:'[Télé-Québec]\n[Tele-Quebec]\n[telequebec.tv]\n"émissions Télé-Québec"\n"regarder Télé-Québec en ligne"',match:'Exact / Expression'},
-    'Jeunesse FR':{kws:'"émissions jeunesse québec"\n"dessin animé québécois"\n[Passe-Partout en ligne]\n"télévision éducative enfants"',match:'Expression / Exact'},
-    'OTT FR':{kws:'"regarder TV en ligne québec"\n"streaming gratuit québec"\n[application télévision gratuite]\n"rattrapage émission Télé-Québec"',match:'Expression / Exact'},
-    'Négatifs':{kws:'netflix\ncrave\nradio-canada\npayant\nabonnement\ntélécharger illégalement',match:'Négatif large'},
-  },
-  generic:{
-    'Brand FR':{kws:'[Marque FR]\n[marque.com]\n"marque avis"\n"marque contact"',match:'Exact / Expression'},
-    'Brand EN':{kws:'[Brand EN]\n[brand.com]\n"brand reviews"\n"brand contact"',match:'Exact / Expression'},
-    'Service FR':{kws:'"[service] prix québec"\n"acheter [service] en ligne"\n[meilleur [service]]\n"[service] professionnel"',match:'Expression / Exact'},
-    'Service EN':{kws:'"[service] price canada"\n"buy [service] online"\n"best [service] review"',match:'Expression / Exact'},
-    'Négatifs':{kws:'gratuit\nfree\ncrack\ntélécharger\nhow to\nwikipedia',match:'Négatif large'},
-  }
+saq:{
+'Brand FR':{kws:'[SAQ]\n[SAQ.com]\n[Société des alcools]\n"SAQ livraison"\n"SAQ boutique en ligne"',match:'Exact / Expression'},
+'Brand EN':{kws:'[SAQ]\n[SAQ.com]\n[Quebec liquor]\n"SAQ delivery"\n"SAQ online store"',match:'Exact / Expression'},
+'Vins FR':{kws:'"acheter vin rouge québec"\n"vin blanc livraison"\n[commander vin en ligne]\n"meilleur vin moins de 20$"\n"vin importation privée"',match:'Expression / Exact'},
+'Vins EN':{kws:'"buy red wine Quebec"\n"white wine delivery Quebec"\n[order wine online]\n"best wine under $20"\n"private import wine"',match:'Expression / Exact'},
+'Spiritueux FR':{kws:'"acheter whisky québec"\n"rhum livraison rapide"\n[gin artisanal québec]\n"vodka premium en ligne"',match:'Expression / Exact'},
+'Spiritueux EN':{kws:'"buy whisky quebec"\n"rum fast delivery"\n[artisanal gin quebec]\n"premium vodka online"',match:'Expression / Exact'},
+'Cocktails FR':{kws:'"recette cocktail maison"\n"ingrédients mojito"\n[sirop simple recette]',match:'Expression'},
+'Négatifs globaux':{kws:'gratuit\nrecette\nwikipedia\nfaire soi-même\nalcool maison',match:'Négatif large'},
+},
+tv:{
+'Brand FR':{kws:'[Télé-Québec]\n[Tele-Quebec]\n[telequebec.tv]\n"émissions Télé-Québec"\n"regarder Télé-Québec en ligne"',match:'Exact / Expression'},
+'Jeunesse FR':{kws:'"émissions jeunesse québec"\n"dessin animé québécois"\n[Passe-Partout en ligne]\n"télévision éducative enfants"',match:'Expression / Exact'},
+'OTT FR':{kws:'"regarder TV en ligne québec"\n"streaming gratuit québec"\n[application télévision gratuite]\n"rattrapage émission Télé-Québec"',match:'Expression / Exact'},
+'Négatifs':{kws:'netflix\ncrave\nradio-canada\npayant\nabonnement\ntélécharger illégalement',match:'Négatif large'},
+},
+generic:{
+'Brand FR':{kws:'[Marque FR]\n[marque.com]\n"marque avis"\n"marque contact"',match:'Exact / Expression'},
+'Brand EN':{kws:'[Brand EN]\n[brand.com]\n"brand reviews"\n"brand contact"',match:'Exact / Expression'},
+'Service FR':{kws:'"[service] prix québec"\n"acheter [service] en ligne"\n[meilleur [service]]\n"[service] professionnel"',match:'Expression / Exact'},
+'Service EN':{kws:'"[service] price canada"\n"buy [service] online"\n"best [service] review"',match:'Expression / Exact'},
+'Négatifs':{kws:'gratuit\nfree\ncrack\ntélécharger\nhow to\nwikipedia',match:'Négatif large'},
+}
 };
 
 const RSA={
-  saq:[
-    {camp:'sem-non-brand-vins | FR',lang:'FR',
-     h:['Achetez du vin en ligne – SAQ','Livraison rapide au Québec','Plus de 14 000 produits','Vins rouges, blancs et rosés','Importation privée disponible','Commandez avant 15h = J+1'],
-     d:['Découvrez notre sélection exclusive de vins du monde entier, livrés à domicile.','Explorez nos vins sélectionnés par nos experts. Livraison gratuite dès 150$.']},
-    {camp:'sem-non-brand-vins | EN',lang:'EN',
-     h:['Buy Wine Online – SAQ','Fast Delivery Across Quebec','Over 14,000 Products Available','Red, White and Rosé Wines','Private Imports Available','Order Before 3PM = Next Day'],
-     d:['Discover our exclusive wine selection from around the world, delivered to your door.','Wines carefully selected by our expert advisors. Free delivery on orders over $150.']},
-    {camp:'sem-brand | FR',lang:'FR',
-     h:['SAQ – Boutique en ligne','SAQ.com – Commandez en ligne','Vins et spiritueux du Québec','Vins et spiritueux en ligne','Livraison rapide au Québec'],
-     d:['Magasinez vins, bières et spiritueux sur SAQ.com — livraison ou ramassage en succursale.','Nouveautés, exclusivités SAQ et meilleures sélections de la semaine.']},
-  ],
-  tv:[
-    {camp:'Tele-QC - Jeunesse FR',lang:'FR',
-     h:['Jeunesse – Télé-Québec','Passe-Partout en ligne gratuit','Contenu éducatif pour enfants','Voir les émissions en ligne','Télévision publique québécoise'],
-     d:['Découvrez nos émissions éducatives pour enfants sur Télé-Québec, gratuites et en français.','Passe-Partout, Boom! et plus encore. Regardez en ligne sur votre appareil préféré.']},
-  ],
-  generic:[
-    {camp:'Non-Brand | FR | Service',lang:'FR',
-     h:['[Service] – [Marque FR]','Solution [Service] au Québec','[Bénéfice principal] garanti','Essai gratuit 14 jours','[Service] professionnel','Devis gratuit en 24h'],
-     d:['Obtenez [résultat clé] avec [Service]. Plus de [X] clients satisfaits au Québec.','Commencez gratuitement dès aujourd\'hui. Pas de carte de crédit requise.']},
-    {camp:'Non-Brand | EN | Service',lang:'EN',
-     h:['[Service] – [Brand EN]','[Service] Solution in Canada','Guaranteed [Key Benefit]','14-Day Free Trial','Professional [Service]','Free Quote in 24h'],
-     d:['Get [key result] with our [Service] solution. Over [X] satisfied clients across Canada.','Start for free today. No credit card required for the 14-day trial.']},
-  ]
+saq:[
+{camp:'sem-non-brand-vins | FR',lang:'FR',
+h:['Achetez du vin en ligne – SAQ','Livraison rapide au Québec','Plus de 14 000 produits','Vins rouges, blancs et rosés','Importation privée disponible','Commandez avant 15h = J+1'],
+d:['Découvrez notre sélection exclusive de vins du monde entier, livrés à domicile.','Explorez nos vins sélectionnés par nos experts. Livraison gratuite dès 150$.']},
+{camp:'sem-non-brand-vins | EN',lang:'EN',
+h:['Buy Wine Online – SAQ','Fast Delivery Across Quebec','Over 14,000 Products Available','Red, White and Rosé Wines','Private Imports Available','Order Before 3PM = Next Day'],
+d:['Discover our exclusive wine selection from around the world, delivered to your door.','Wines carefully selected by our expert advisors. Free delivery on orders over $150.']},
+{camp:'sem-brand | FR',lang:'FR',
+h:['SAQ – Boutique en ligne','SAQ.com – Commandez en ligne','Vins et spiritueux du Québec','Vins et spiritueux en ligne','Livraison rapide au Québec'],
+d:['Magasinez vins, bières et spiritueux sur SAQ.com — livraison ou ramassage en succursale.','Nouveautés, exclusivités SAQ et meilleures sélections de la semaine.']},
+],
+tv:[
+{camp:'Tele-QC - Jeunesse FR',lang:'FR',
+h:['Jeunesse – Télé-Québec','Passe-Partout en ligne gratuit','Contenu éducatif pour enfants','Voir les émissions en ligne','Télévision publique québécoise'],
+d:['Découvrez nos émissions éducatives pour enfants sur Télé-Québec, gratuites et en français.','Passe-Partout, Boom! et plus encore. Regardez en ligne sur votre appareil préféré.']},
+],
+generic:[
+{camp:'Non-Brand | FR | Service',lang:'FR',
+h:['[Service] – [Marque FR]','Solution [Service] au Québec','[Bénéfice principal] garanti','Essai gratuit 14 jours','[Service] professionnel','Devis gratuit en 24h'],
+d:['Obtenez [résultat clé] avec [Service]. Plus de [X] clients satisfaits au Québec.','Commencez gratuitement dès aujourd\'hui. Pas de carte de crédit requise.']},
+{camp:'Non-Brand | EN | Service',lang:'EN',
+h:['[Service] – [Brand EN]','[Service] Solution in Canada','Guaranteed [Key Benefit]','14-Day Free Trial','Professional [Service]','Free Quote in 24h'],
+d:['Get [key result] with our [Service] solution. Over [X] satisfied clients across Canada.','Start for free today. No credit card required for the 14-day trial.']},
+]
 };
 
 // ══════════════════════════════════════════════════
@@ -487,38 +485,38 @@ let CURR_SCRIPT = 'budget';
 
 // ══ NAVIGATION ═══════════════════════════════════
 document.getElementById('main-nav').addEventListener('click', function(e) {
-  var btn = e.target.closest('.nav-tab');
-  if (!btn) return;
-  var tab = btn.dataset.tab;
-  if (!tab) return;
-  document.querySelectorAll('.nav-tab').forEach(function(b) { b.classList.remove('active'); });
-  btn.classList.add('active');
-  document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
-  document.getElementById('panel-' + tab).classList.add('active');
+var btn = e.target.closest('.nav-tab');
+if (!btn) return;
+var tab = btn.dataset.tab;
+if (!tab) return;
+document.querySelectorAll('.nav-tab').forEach(function(b) { b.classList.remove('active'); });
+btn.classList.add('active');
+document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+document.getElementById('panel-' + tab).classList.add('active');
 });
 
 // ══ SIDEBAR ══════════════════════════════════════
 document.querySelector('.sidebar').addEventListener('click', function(e) {
-  var item = e.target.closest('[data-client]');
-  if (!item) return;
-  CURR = item.dataset.client;
-  document.querySelectorAll('[data-client]').forEach(function(i) { i.classList.remove('active'); });
-  item.classList.add('active');
-  applyClientToForm(CURR);
-  renderCampaigns(CURR);
-  updateSidebar(CURR);
-  document.getElementById('csv-sub').textContent = CLIENTS[CURR].name + ' · Prêt à importer';
-  // CORRIGÉ: si l'utilisateur est sur l'etape 3/4/5 du wizard au moment de changer
-  // de compte via la sidebar, ces etapes restaient figees sur l'ancien compte.
-  if (CURR_STEP === 3) renderKW();
-  if (CURR_STEP === 4) renderRSA();
-  if (CURR_STEP === 5) buildCSV();
+var item = e.target.closest('[data-client]');
+if (!item) return;
+CURR = item.dataset.client;
+document.querySelectorAll('[data-client]').forEach(function(i) { i.classList.remove('active'); });
+item.classList.add('active');
+applyClientToForm(CURR);
+renderCampaigns(CURR);
+updateSidebar(CURR);
+document.getElementById('csv-sub').textContent = CLIENTS[CURR].name + ' · Prêt à importer';
+// CORRIGÉ: si l'utilisateur est sur l'etape 3/4/5 du wizard au moment de changer
+// de compte via la sidebar, ces etapes restaient figees sur l'ancien compte.
+if (CURR_STEP === 3) renderKW();
+if (CURR_STEP === 4) renderRSA();
+if (CURR_STEP === 5) buildCSV();
 });
 
 // ══ CSV STEPS ════════════════════════════════════
 document.getElementById('csv-steps').addEventListener('click', function(e) {
-  var s = e.target.closest('[data-step]');
-  if (s) goStep(+s.dataset.step);
+var s = e.target.closest('[data-step]');
+if (s) goStep(+s.dataset.step);
 });
 document.getElementById('btn-step2').addEventListener('click', function() { goStep(2); });
 document.getElementById('btn-step3').addEventListener('click', function() { goStep(3); });
@@ -532,21 +530,21 @@ document.getElementById('btn-restart').addEventListener('click', function() { go
 
 // ══ SCRIPT TABS ══════════════════════════════════
 document.getElementById('script-tabs').addEventListener('click', function(e) {
-  var btn = e.target.closest('.itab');
-  if (!btn) return;
-  CURR_SCRIPT = btn.dataset.script;
-  document.querySelectorAll('.itab').forEach(function(b) { b.classList.remove('active'); });
-  btn.classList.add('active');
-  renderScriptPanel(CURR_SCRIPT);
+var btn = e.target.closest('.itab');
+if (!btn) return;
+CURR_SCRIPT = btn.dataset.script;
+document.querySelectorAll('.itab').forEach(function(b) { b.classList.remove('active'); });
+btn.classList.add('active');
+renderScriptPanel(CURR_SCRIPT);
 });
 
 // ══ GUIDE ════════════════════════════════════════
 document.getElementById('guide-hdr').addEventListener('click', function() {
-  var b = document.getElementById('guide-body');
-  var t = document.getElementById('guide-toggle');
-  var open = b.style.display !== 'none';
-  b.style.display = open ? 'none' : 'block';
-  t.textContent = open ? '▼ Afficher' : '▲ Masquer';
+var b = document.getElementById('guide-body');
+var t = document.getElementById('guide-toggle');
+var open = b.style.display !== 'none';
+b.style.display = open ? 'none' : 'block';
+t.textContent = open ? '▼ Afficher' : '▲ Masquer';
 });
 
 // ══ NIVEAU GLOBAL ════════════════════════════════
@@ -556,654 +554,665 @@ document.getElementById('gbtn-3').addEventListener('click', function() { setNive
 
 // ══ CSV BUTTONS ══════════════════════════════════
 document.getElementById('btn-copy-csv').addEventListener('click', function() {
-  var text = document.getElementById('csv-out').textContent;
-  if (!text) { alert('Générer le CSV d\'abord (étape 5).'); return; }
-  var btn = this;
-  navigator.clipboard.writeText(text).then(function() {
-    btn.textContent = '✓ Copié!';
-    setTimeout(function() { btn.textContent = '📋 Copier'; }, 2000);
-  });
+var text = document.getElementById('csv-out').textContent;
+if (!text) { alert('Générer le CSV d\'abord (étape 5).'); return; }
+var btn = this;
+navigator.clipboard.writeText(text).then(function() {
+btn.textContent = '✓ Copié!';
+setTimeout(function() { btn.textContent = '📋 Copier'; }, 2000);
+});
 });
 document.getElementById('btn-dl-csv').addEventListener('click', function() {
-  var text = document.getElementById('csv-out').textContent;
-  if (!text) { alert('Générer le CSV d\'abord.'); return; }
-  var blob = new Blob([text], { type: 'text/csv;charset=utf-8;' });
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement('a');
-  a.href = url;
-  a.download = CURR + '_google_ads_' + new Date().toISOString().slice(0,10) + '.csv';
-  a.click();
-  URL.revokeObjectURL(url);
+var text = document.getElementById('csv-out').textContent;
+if (!text) { alert('Générer le CSV d\'abord.'); return; }
+var blob = new Blob([text], { type: 'text/csv;charset=utf-8;' });
+var url = URL.createObjectURL(blob);
+var a = document.createElement('a');
+a.href = url;
+a.download = CURR + '_google_ads_' + new Date().toISOString().slice(0,10) + '.csv';
+a.click();
+URL.revokeObjectURL(url);
 });
 
 // ══ DASHBOARD ════════════════════════════════════
 // (le vrai écouteur pour btn-sim est branché plus bas, avec ALERTS_DATA)
 document.getElementById('btn-clear').addEventListener('click', function() {
-  document.getElementById('alerts-tbody').innerHTML = '<tr><td colspan="7" style="text-align:center;padding:16px;color:var(--muted)">Acquittées ✓</td></tr>';
-  document.getElementById('d-alerts').textContent = '0';
-  document.getElementById('sb-alerts').textContent = '0';
+document.getElementById('alerts-tbody').innerHTML = '<tr><td colspan="7" style="text-align:center;padding:16px;color:var(--muted)">Acquittées ✓</td></tr>';
+document.getElementById('d-alerts').textContent = '0';
+document.getElementById('sb-alerts').textContent = '0';
 });
 
 // ══ VERTEX ═══════════════════════════════════════
 document.getElementById('btn-copy-vertex').addEventListener('click', function() {
-  var text = document.getElementById('vertex-code').textContent;
-  var btn = this;
-  navigator.clipboard.writeText(text).then(function() {
-    btn.textContent = '✓ Copié!';
-    setTimeout(function() { btn.textContent = '📋 Copier'; }, 2000);
-  });
+var text = document.getElementById('vertex-code').textContent;
+var btn = this;
+navigator.clipboard.writeText(text).then(function() {
+btn.textContent = '✓ Copié!';
+setTimeout(function() { btn.textContent = '📋 Copier'; }, 2000);
+});
 });
 
 // ══ FONCTIONS UTILITAIRES ════════════════════════
 function applyClientToForm(id) {
-  var c = CLIENTS[id];
-  document.getElementById('p-account').value = id;
-  document.getElementById('p-url').value = c.url;
-  document.getElementById('p-kpi').value = c.kpi;
-  document.getElementById('p-budget').value = c.budget;
-  document.getElementById('p-roas-val').value = c.roas || 400;
-  document.getElementById('p-cpa-val').value = c.cpa || 45;
-  document.getElementById('p-cpm-val').value = c.cpm || '';
-  document.getElementById('p-brand-fr').value = c.brandFR;
-  document.getElementById('p-brand-en').value = c.brandEN;
-  updateKpiRelevance();
+var c = CLIENTS[id];
+document.getElementById('p-account').value = id;
+document.getElementById('p-url').value = c.url;
+document.getElementById('p-kpi').value = c.kpi;
+document.getElementById('p-budget').value = c.budget;
+document.getElementById('p-roas-val').value = c.roas || 400;
+document.getElementById('p-cpa-val').value = c.cpa || 45;
+document.getElementById('p-cpm-val').value = c.cpm || '';
+document.getElementById('p-brand-fr').value = c.brandFR;
+document.getElementById('p-brand-en').value = c.brandEN;
+updateKpiRelevance();
 }
 
 function updateKpiRelevance() {
-  var kpi = document.getElementById('p-kpi').value;
-  var map = {
-    roas: document.getElementById('p-roas-val'),
-    cpa:  document.getElementById('p-cpa-val'),
-    cpl:  document.getElementById('p-cpa-val'),
-    cpm:  document.getElementById('p-cpm-val'),
-  };
-  [document.getElementById('p-roas-val'), document.getElementById('p-cpa-val'), document.getElementById('p-cpm-val')].forEach(function(el) {
-    var wrap = el.closest('.fg');
-    wrap.style.opacity = '0.4';
-    wrap.title = 'Pas le KPI principal de ce compte — champ probablement non pertinent';
-  });
-  var active = map[kpi];
-  if (active) {
-    var wrap = active.closest('.fg');
-    wrap.style.opacity = '1';
-    wrap.title = 'KPI principal de ce compte';
-  }
+var kpi = document.getElementById('p-kpi').value;
+var map = {
+roas: document.getElementById('p-roas-val'),
+cpa: document.getElementById('p-cpa-val'),
+cpl: document.getElementById('p-cpa-val'),
+cpm: document.getElementById('p-cpm-val'),
+};
+[document.getElementById('p-roas-val'), document.getElementById('p-cpa-val'), document.getElementById('p-cpm-val')].forEach(function(el) {
+var wrap = el.closest('.fg');
+wrap.style.opacity = '0.4';
+wrap.title = 'Pas le KPI principal de ce compte — champ probablement non pertinent';
+});
+var active = map[kpi];
+if (active) {
+var wrap = active.closest('.fg');
+wrap.style.opacity = '1';
+wrap.title = 'KPI principal de ce compte';
+}
 }
 document.getElementById('p-kpi').addEventListener('change', updateKpiRelevance);
 
 function updateSidebar(id) {
-  var c = CLIENTS[id];
-  document.getElementById('sb-active').textContent = c.active;
-  document.getElementById('sb-budget').textContent = c.budgetLabel;
+var c = CLIENTS[id];
+document.getElementById('sb-active').textContent = c.active;
+document.getElementById('sb-budget').textContent = c.budgetLabel;
 }
 
 function goStep(n) {
-  CURR_STEP = n;
-  var sel = document.getElementById('p-account');
-  if (sel) CURR = sel.value;
-  document.querySelectorAll('.csv-step').forEach(function(el, i) {
-    el.style.display = (i + 1 === n) ? 'block' : 'none';
-  });
-  document.querySelectorAll('[data-step]').forEach(function(el) {
-    var sn = +el.dataset.step;
-    el.className = 'step' + (sn === n ? ' active' : sn < n ? ' done' : '');
-  });
-  if (n === 2) renderCampaigns(CURR);
-  if (n === 3) renderKW();
-  if (n === 4) renderRSA();
-  if (n === 5) buildCSV();
+CURR_STEP = n;
+var sel = document.getElementById('p-account');
+if (sel) CURR = sel.value;
+document.querySelectorAll('.csv-step').forEach(function(el, i) {
+el.style.display = (i + 1 === n) ? 'block' : 'none';
+});
+document.querySelectorAll('[data-step]').forEach(function(el) {
+var sn = +el.dataset.step;
+el.className = 'step' + (sn === n ? ' active' : sn < n ? ' done' : '');
+});
+if (n === 2) renderCampaigns(CURR);
+if (n === 3) renderKW();
+if (n === 4) renderRSA();
+if (n === 5) buildCSV();
 }
 
 var TYPE_TAG = {'Search':'t-s','Shopping':'t-sh','Performance Max':'t-pm','Video':'t-di','Demand Gen':'t-di'};
 var LANG_TAG = {'FR':'t-fr','EN':'t-en','FR+EN':'t-gy'};
 
 function renderCampaigns(id) {
-  var c = CLIENTS[id] || CLIENTS.saq;
-  document.getElementById('camp-tbody').innerHTML = c.campaigns.map(function(camp) {
-    return '<tr class="' + (camp.fix ? 'rw-w' : '') + '">' +
-      '<td><div style="font-size:11px;font-weight:500">' + camp.name + '</div>' +
-      (camp.fix ? '<div style="font-size:10px;color:var(--orange)">⚠ ' + camp.fix + '</div>' : '') + '</td>' +
-      '<td><span class="tag ' + (TYPE_TAG[camp.type]||'t-gy') + '">' + camp.type + '</span></td>' +
-      '<td><span class="tag ' + (LANG_TAG[camp.lang]||'t-gy') + '">' + camp.lang + '</span></td>' +
-      '<td class="mc">$' + camp.budget + '</td>' +
-      '<td style="font-size:11px">' + camp.strategy + '</td>' +
-      '<td style="font-size:11px;color:var(--accent)">' + camp.target + '</td>' +
-      '<td><span class="tag t-en">PAUSED</span></td></tr>';
-  }).join('');
+var c = CLIENTS[id] || CLIENTS.saq;
+document.getElementById('camp-tbody').innerHTML = c.campaigns.map(function(camp) {
+return '<tr class="' + (camp.fix ? 'rw-w' : '') + '">' +
+'<td><div style="font-size:11px;font-weight:500">' + camp.name + '</div>' +
+(camp.fix ? '<div style="font-size:10px;color:var(--orange)">⚠ ' + camp.fix + '</div>' : '') + '</td>' +
+'<td><span class="tag ' + (TYPE_TAG[camp.type]||'t-gy') + '">' + camp.type + '</span></td>' +
+'<td><span class="tag ' + (LANG_TAG[camp.lang]||'t-gy') + '">' + camp.lang + '</span></td>' +
+'<td class="mc">$' + camp.budget + '</td>' +
+'<td style="font-size:11px">' + camp.strategy + '</td>' +
+'<td style="font-size:11px;color:var(--accent)">' + camp.target + '</td>' +
+'<td><span class="tag t-en">PAUSED</span></td></tr>';
+}).join('');
 }
 
 function renderKW() {
-  var tpl = KW[CURR] || KW.generic;
-  document.getElementById('kw-editor').innerHTML = Object.entries(tpl).map(function(entry) {
-    var grp = entry[0], d = entry[1];
-    return '<div style="margin-bottom:10px">' +
-      '<div style="display:flex;align-items:center;gap:7px;margin-bottom:4px">' +
-      '<span style="font-size:12px;font-weight:600">' + grp + '</span>' +
-      '<span class="tag ' + (d.match.includes('Négatif') ? 't-di' : 't-s') + '">' + d.match + '</span></div>' +
-      '<textarea class="fc" data-grp="' + grp + '" style="min-height:80px;font-size:11px">' + d.kws + '</textarea></div>';
-  }).join('');
+var tpl = KW[CURR] || KW.generic;
+document.getElementById('kw-editor').innerHTML = Object.entries(tpl).map(function(entry) {
+var grp = entry[0], d = entry[1];
+return '<div style="margin-bottom:10px">' +
+'<div style="display:flex;align-items:center;gap:7px;margin-bottom:4px">' +
+'<span style="font-size:12px;font-weight:600">' + grp + '</span>' +
+'<span class="tag ' + (d.match.includes('Négatif') ? 't-di' : 't-s') + '">' + d.match + '</span></div>' +
+'<textarea class="fc" data-grp="' + grp + '" style="min-height:80px;font-size:11px">' + d.kws + '</textarea></div>';
+}).join('');
 }
 
 function renderRSA() {
-  var rsas = RSA[CURR] || RSA.generic;
-  document.getElementById('rsa-editor').innerHTML = rsas.map(function(rsa) {
-    var hlines = rsa.h.map(function(h, j) {
-      return '<div style="display:flex;align-items:center;gap:5px;margin-bottom:3px">' +
-        '<span style="font-family:var(--mono);font-size:9px;color:var(--muted);min-width:20px">H' + (j+1) + '</span>' +
-        '<input type="text" class="fc rsa-h" value="' + h + '" maxlength="30" style="font-size:11px">' +
-        '<span class="rsa-count" style="font-family:var(--mono);font-size:9px;color:var(--muted);min-width:32px;text-align:right">' + h.length + '/30</span></div>';
-    }).join('');
-    var dlines = rsa.d.map(function(d, j) {
-      return '<div style="display:flex;gap:5px;margin-bottom:3px">' +
-        '<span style="font-family:var(--mono);font-size:9px;color:var(--muted);min-width:20px;padding-top:7px">D' + (j+1) + '</span>' +
-        '<textarea class="fc rsa-d" maxlength="90" style="min-height:44px;font-size:11px">' + d + '</textarea>' +
-        '<span class="rsa-count" style="font-family:var(--mono);font-size:9px;color:var(--muted);min-width:32px;text-align:right;padding-top:7px">' + d.length + '/90</span></div>';
-    }).join('');
-    return '<div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:12px;margin-bottom:10px">' +
-      '<div style="display:flex;align-items:center;gap:7px;margin-bottom:8px">' +
-      '<span style="font-size:12px;font-weight:600">' + rsa.camp + '</span>' +
-      '<span class="tag ' + (rsa.lang === 'FR' ? 't-fr' : 't-en') + '">' + rsa.lang + '</span></div>' +
-      '<div style="margin-bottom:8px">' + hlines + '</div><div>' + dlines + '</div></div>';
-  }).join('');
-  bindRsaCounters();
+var rsas = RSA[CURR] || RSA.generic;
+document.getElementById('rsa-editor').innerHTML = rsas.map(function(rsa) {
+var hlines = rsa.h.map(function(h, j) {
+return '<div style="display:flex;align-items:center;gap:5px;margin-bottom:3px">' +
+'<span style="font-family:var(--mono);font-size:9px;color:var(--muted);min-width:20px">H' + (j+1) + '</span>' +
+'<input type="text" class="fc rsa-h" value="' + h + '" maxlength="30" style="font-size:11px">' +
+'<span class="rsa-count" style="font-family:var(--mono);font-size:9px;color:var(--muted);min-width:32px;text-align:right">' + h.length + '/30</span></div>';
+}).join('');
+var dlines = rsa.d.map(function(d, j) {
+return '<div style="display:flex;gap:5px;margin-bottom:3px">' +
+'<span style="font-family:var(--mono);font-size:9px;color:var(--muted);min-width:20px;padding-top:7px">D' + (j+1) + '</span>' +
+'<textarea class="fc rsa-d" maxlength="90" style="min-height:44px;font-size:11px">' + d + '</textarea>' +
+'<span class="rsa-count" style="font-family:var(--mono);font-size:9px;color:var(--muted);min-width:32px;text-align:right;padding-top:7px">' + d.length + '/90</span></div>';
+}).join('');
+return '<div style="background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:12px;margin-bottom:10px">' +
+'<div style="display:flex;align-items:center;gap:7px;margin-bottom:8px">' +
+'<span style="font-size:12px;font-weight:600">' + rsa.camp + '</span>' +
+'<span class="tag ' + (rsa.lang === 'FR' ? 't-fr' : 't-en') + '">' + rsa.lang + '</span></div>' +
+'<div style="margin-bottom:8px">' + hlines + '</div><div>' + dlines + '</div></div>';
+}).join('');
+bindRsaCounters();
 }
 
 function bindRsaCounters() {
-  document.querySelectorAll('#rsa-editor .rsa-h, #rsa-editor .rsa-d').forEach(function(el) {
-    el.addEventListener('input', function() {
-      var counter = this.nextElementSibling;
-      var max = this.classList.contains('rsa-h') ? 30 : 90;
-      var len = this.value.length;
-      counter.textContent = len + '/' + max;
-      counter.style.color = len > max ? 'var(--red)' : len >= max - 3 ? 'var(--orange)' : 'var(--muted)';
-    });
-  });
+document.querySelectorAll('#rsa-editor .rsa-h, #rsa-editor .rsa-d').forEach(function(el) {
+el.addEventListener('input', function() {
+var counter = this.nextElementSibling;
+var max = this.classList.contains('rsa-h') ? 30 : 90;
+var len = this.value.length;
+counter.textContent = len + '/' + max;
+counter.style.color = len > max ? 'var(--red)' : len >= max - 3 ? 'var(--orange)' : 'var(--muted)';
+});
+});
 }
 
 function buildCSV() {
-  var c = CLIENTS[CURR];
-  var url = document.getElementById('p-url').value;
-  var tROAS = document.getElementById('p-roas-val').value;
-  var tCPA  = document.getElementById('p-cpa-val').value;
-  var rows  = [['Campaign','Campaign Type','Campaign Status','Budget','Budget type','Bid Strategy Type','Target ROAS (%)','Target CPA','Languages','Networks'].join(',')];
-  var manualNeeded = [];
-  c.campaigns.forEach(function(camp) {
-    var strat = camp.strategy.includes('Conversion Value') ? 'Target ROAS'
-              : camp.strategy.includes('Impression Share') ? 'Target Impression Share'
-              : camp.strategy.includes('Maximize Conversions (Target CPA)') ? 'Target CPA'
-              : camp.strategy.includes('Maximize Conversions') ? 'Maximize Conversions'
-              : camp.strategy;
-    var tr = strat === 'Target ROAS' ? (camp.customTarget || tROAS) : '';
-    var tc = strat === 'Target CPA'  ? tCPA  : '';
-    if (camp.needsManualTarget) manualNeeded.push(camp.name);
-    var lang = camp.lang === 'EN' ? 'English' : camp.lang === 'FR' ? 'French' : 'French;English';
-    var nets = camp.type === 'Search' ? 'Google search' : camp.type === 'Shopping' ? 'Google search;Shopping' : 'All';
-    var ct   = camp.type === 'Performance Max' ? 'Performance max' : camp.type;
-    rows.push(['"' + camp.name + '"', ct, 'Paused', camp.budget, 'Daily', strat, tr, tc, lang, nets].join(','));
-  });
-  document.getElementById('csv-out').textContent = rows.join('\n');
-  document.getElementById('csv-kpis').innerHTML =
-    '<div class="kpi-c"><div class="kpi-l">Campagnes</div><div class="kpi-v kv-a">' + c.campaigns.length + '</div><div class="kpi-sub">PAUSED</div></div>' +
-    '<div class="kpi-c"><div class="kpi-l">Budget/j</div><div class="kpi-v kv-a">$' + c.campaigns.reduce(function(a,b){return a+(b.budget||0);},0).toLocaleString('fr-CA') + '</div><div class="kpi-sub">CAD</div></div>' +
-    '<div class="kpi-c"><div class="kpi-l">Lignes</div><div class="kpi-v">' + rows.length + '</div><div class="kpi-sub">CSV</div></div>';
-  var warnBox = document.getElementById('csv-manual-warning');
-  if (manualNeeded.length) {
-    if (!warnBox) {
-      warnBox = document.createElement('div');
-      warnBox.id = 'csv-manual-warning';
-      warnBox.className = 'alert al-w';
-      document.getElementById('csv-kpis').insertAdjacentElement('afterend', warnBox);
-    }
-    warnBox.innerHTML = '⚠️ Cible relative, non calculable automatiquement — ajuster manuellement dans Google Ads Editor après import : ' + manualNeeded.map(function(n){return '<strong>'+n+'</strong>';}).join(', ');
-  } else if (warnBox) {
-    warnBox.remove();
-  }
+var c = CLIENTS[CURR];
+var url = document.getElementById('p-url').value;
+var tROAS = document.getElementById('p-roas-val').value;
+var tCPA = document.getElementById('p-cpa-val').value;
+var rows = [['Campaign','Campaign Type','Campaign Status','Budget','Budget type','Bid Strategy Type','Target ROAS (%)','Target CPA','Languages','Networks'].join(',')];
+var manualNeeded = [];
+c.campaigns.forEach(function(camp) {
+var strat = camp.strategy.includes('Conversion Value') ? 'Target ROAS'
+: camp.strategy.includes('Impression Share') ? 'Target Impression Share'
+: camp.strategy.includes('Maximize Conversions (Target CPA)') ? 'Target CPA'
+: camp.strategy.includes('Maximize Conversions') ? 'Maximize Conversions'
+: camp.strategy;
+var tr = strat === 'Target ROAS' ? (camp.customTarget || tROAS) : '';
+var tc = strat === 'Target CPA' ? tCPA : '';
+if (camp.needsManualTarget) manualNeeded.push(camp.name);
+var lang = camp.lang === 'EN' ? 'English' : camp.lang === 'FR' ? 'French' : 'French;English';
+var nets = camp.type === 'Search' ? 'Google search' : camp.type === 'Shopping' ? 'Google search;Shopping' : 'All';
+var ct = camp.type === 'Performance Max' ? 'Performance max' : camp.type;
+rows.push(['"' + camp.name + '"', ct, 'Paused', camp.budget, 'Daily', strat, tr, tc, lang, nets].join(','));
+});
+document.getElementById('csv-out').textContent = rows.join('\n');
+document.getElementById('csv-kpis').innerHTML =
+'<div class="kpi-c"><div class="kpi-l">Campagnes</div><div class="kpi-v kv-a">' + c.campaigns.length + '</div><div class="kpi-sub">PAUSED</div></div>' +
+'<div class="kpi-c"><div class="kpi-l">Budget/j</div><div class="kpi-v kv-a">$' + c.campaigns.reduce(function(a,b){return a+(b.budget||0);},0).toLocaleString('fr-CA') + '</div><div class="kpi-sub">CAD</div></div>' +
+'<div class="kpi-c"><div class="kpi-l">Lignes</div><div class="kpi-v">' + rows.length + '</div><div class="kpi-sub">CSV</div></div>';
+var warnBox = document.getElementById('csv-manual-warning');
+if (manualNeeded.length) {
+if (!warnBox) {
+warnBox = document.createElement('div');
+warnBox.id = 'csv-manual-warning';
+warnBox.className = 'alert al-w';
+document.getElementById('csv-kpis').insertAdjacentElement('afterend', warnBox);
+}
+warnBox.innerHTML = '⚠️ Cible relative, non calculable automatiquement — ajuster manuellement dans Google Ads Editor après import : ' + manualNeeded.map(function(n){return '<strong>'+n+'</strong>';}).join(', ');
+} else if (warnBox) {
+warnBox.remove();
+}
 }
 
 // ══ SCRIPTS — 3 NIVEAUX ══════════════════════════
 var NIVEAUX = {budget:1, anomaly:1, searchterms:1, quality:1, pmax:1};
 
 function gv(id) {
-  var el = document.getElementById('sf-' + id);
-  return el ? el.value : '';
+var el = document.getElementById('sf-' + id);
+return el ? el.value : '';
 }
 
 function setNiveauGlobal(n) {
-  Object.keys(NIVEAUX).forEach(function(k) { NIVEAUX[k] = n; });
-  [1,2,3].forEach(function(i) {
-    var b = document.getElementById('gbtn-' + i);
-    if (b) b.className = 'btn btn-sm ' + (i === n ? 'btn-p' : 'btn-s');
-  });
-  var d = {1:'📧 Email + log. Aucune modification.', 2:'⚙️ Email + log + actions sûres auto.', 3:'🚀 Email + log + toutes actions auto.'};
-  document.getElementById('ndesc-global').textContent = d[n] || '';
-  renderScriptPanel(CURR_SCRIPT);
+Object.keys(NIVEAUX).forEach(function(k) { NIVEAUX[k] = n; });
+[1,2,3].forEach(function(i) {
+var b = document.getElementById('gbtn-' + i);
+if (b) b.className = 'btn btn-sm ' + (i === n ? 'btn-p' : 'btn-s');
+});
+var d = {1:'📧 Email + log. Aucune modification.', 2:'⚙️ Email + log + actions sûres auto.', 3:'🚀 Email + log + toutes actions auto.'};
+document.getElementById('ndesc-global').textContent = d[n] || '';
+renderScriptPanel(CURR_SCRIPT);
 }
 
 function setNiveauScript(type, n) {
-  NIVEAUX[type] = n;
-  [1,2,3].forEach(function(i) {
-    var b = document.getElementById('nb' + i + '-' + type);
-    if (b) b.className = 'btn btn-sm ' + (i === n ? 'btn-p' : 'btn-s');
-  });
-  var d = {1:'📧 Email + log. Aucune modification.', 2:'⚙️ Email + log + actions sûres auto.', 3:'🚀 Email + log + toutes actions auto.'};
-  var el = document.getElementById('ndesc-' + type);
-  if (el) el.textContent = d[n] || '';
-  genScript(type);
+NIVEAUX[type] = n;
+[1,2,3].forEach(function(i) {
+var b = document.getElementById('nb' + i + '-' + type);
+if (b) b.className = 'btn btn-sm ' + (i === n ? 'btn-p' : 'btn-s');
+});
+var d = {1:'📧 Email + log. Aucune modification.', 2:'⚙️ Email + log + actions sûres auto.', 3:'🚀 Email + log + toutes actions auto.'};
+var el = document.getElementById('ndesc-' + type);
+if (el) el.textContent = d[n] || '';
+genScript(type);
 }
 
 function genScript(type) {
-  var codeId = 'sc-' + type;
-  var el = document.getElementById(codeId);
-  if (!el) return;
-  var n = NIVEAUX[type] || 1;
-  var code = '';
-  if      (type === 'budget')      code = SCRIPTS.budget(gv('sw')||'85', gv('sp')||'100', gv('se')||'tommy.dube@cossettemedia.com', gv('ss')||'VOTRE_SHEET_ID', n);
-  else if (type === 'anomaly')     code = SCRIPTS.anomaly(gv('ac')||'30', gv('ap')||'25', gv('amc')||'3', gv('ae')||'tommy.dube@cossettemedia.com', gv('as2')||'VOTRE_SHEET_ID', n);
-  else if (type === 'searchterms') code = SCRIPTS.searchterms(gv('tc')||'50', gv('td')||'30', gv('te')||'tommy.dube@cossettemedia.com', gv('ts')||'VOTRE_SHEET_ID', n);
-  else if (type === 'quality')     code = SCRIPTS.quality(gv('qt')||'5', gv('qd')||'7', gv('qe')||'tommy.dube@cossettemedia.com', gv('qs2')||'VOTRE_SHEET_ID', n);
-  else if (type === 'pmax')        code = SCRIPTS.pmax(gv('pr')||'400', gv('pt')||'20', gv('pd')||'30', gv('pe')||'tommy.dube@cossettemedia.com', gv('ps')||'VOTRE_SHEET_ID', n);
-  el.textContent = code;
+var codeId = 'sc-' + type;
+var el = document.getElementById(codeId);
+if (!el) return;
+var n = NIVEAUX[type] || 1;
+var code = '';
+if (type === 'budget') code = SCRIPTS.budget(gv('sw')||'85', gv('sp')||'100', gv('se')||'tommy.dube@cossettemedia.com', gv('ss')||'VOTRE_SHEET_ID', n);
+else if (type === 'anomaly') code = SCRIPTS.anomaly(gv('ac')||'30', gv('ap')||'25', gv('amc')||'3', gv('ae')||'tommy.dube@cossettemedia.com', gv('as2')||'VOTRE_SHEET_ID', n);
+else if (type === 'searchterms') code = SCRIPTS.searchterms(gv('tc')||'50', gv('td')||'30', gv('te')||'tommy.dube@cossettemedia.com', gv('ts')||'VOTRE_SHEET_ID', n);
+else if (type === 'quality') code = SCRIPTS.quality(gv('qt')||'5', gv('qd')||'7', gv('qe')||'tommy.dube@cossettemedia.com', gv('qs2')||'VOTRE_SHEET_ID', n);
+else if (type === 'pmax') code = SCRIPTS.pmax(gv('pr')||'400', gv('pt')||'20', gv('pd')||'30', gv('pe')||'tommy.dube@cossettemedia.com', gv('ps')||'VOTRE_SHEET_ID', n);
+el.textContent = code;
 }
 
 function copyCode(type) {
-  var el = document.getElementById('sc-' + type);
-  if (!el || !el.textContent.trim()) {
-    alert('Cliquer Générer d\'abord.');
-    return;
-  }
-  navigator.clipboard.writeText(el.textContent).then(function() {
-    var btn = document.getElementById('copy-btn-' + type);
-    if (btn) {
-      btn.textContent = '✓ Copié!';
-      setTimeout(function() { btn.textContent = '📋 Copier'; }, 2000);
-    }
-  }).catch(function() {
-    alert('Ctrl+A dans le bloc de code, puis Ctrl+C.');
-  });
+var el = document.getElementById('sc-' + type);
+if (!el || !el.textContent.trim()) {
+alert('Cliquer Générer d\'abord.');
+return;
+}
+navigator.clipboard.writeText(el.textContent).then(function() {
+var btn = document.getElementById('copy-btn-' + type);
+if (btn) {
+btn.textContent = '✓ Copié!';
+setTimeout(function() { btn.textContent = '📋 Copier'; }, 2000);
+}
+}).catch(function() {
+alert('Ctrl+A dans le bloc de code, puis Ctrl+C.');
+});
 }
 
 function renderScriptPanel(type) {
-  var CFG = {
-    budget: {
-      label: 'Budget Monitor', freq: 'Toutes les heures',
-      desc: 'Surveille dépense vs budget (Search + PMax + Vidéo, budgets partagés agrégés). Email si seuil atteint. Pause auto (Niv.2+).',
-      fields: [
-        {id:'sw', lbl:'Alerte à (% budget)', val:'85',  t:'number'},
-        {id:'sp', lbl:'Pause urgence (%)',    val:'100', t:'number'},
-        {id:'se', lbl:'Email',                val:'tommy.dube@cossettemedia.com', t:'email'},
-        {id:'ss', lbl:'Google Sheet ID',      val:'',   t:'text',  ph:'Coller l\'ID depuis l\'URL du Sheet'}
-      ]
-    },
-    anomaly: {
-      label: 'Anomaly Detector', freq: 'Quotidienne 7h00',
-      desc: 'Compare J-1 vs 30j (Search + PMax + Vidéo). CTR, CPA, Conv. Garde-fou anti-bruit sur petit volume. Réduit budget si CPA explose (Niv.2+).',
-      fields: [
-        {id:'ac',  lbl:'Seuil CTR (%)', val:'30', t:'number'},
-        {id:'ap',  lbl:'Seuil CPA (%)', val:'25', t:'number'},
-        {id:'amc', lbl:'Min conv./jour pour fiabilité', val:'3', t:'number'},
-        {id:'ae',  lbl:'Email',          val:'tommy.dube@cossettemedia.com', t:'email'},
-        {id:'as2', lbl:'Google Sheet ID',val:'',  t:'text', ph:'ID du Sheet'}
-      ]
-    },
-    searchterms: {
-      label: 'Search Terms Miner', freq: 'Lundi 6h00',
-      desc: 'Analyse search terms. Sheet + email. Négatifs auto (Niv.2). Exacts auto (Niv.3).',
-      fields: [
-        {id:'tc', lbl:'Coût sans conv. ($)', val:'50', t:'number'},
-        {id:'td', lbl:'Fenêtre (jours)',      val:'30', t:'number'},
-        {id:'te', lbl:'Email',                val:'tommy.dube@cossettemedia.com', t:'email'},
-        {id:'ts', lbl:'Google Sheet ID',      val:'',  t:'text', ph:'ID du Sheet'}
-      ]
-    },
-    quality: {
-      label: 'Quality Score Tracker', freq: 'Quotidienne 6h00',
-      desc: 'QS tous les MC (fenêtre de jours configurable). Alerte + log. Pause MC QS≤3 auto (Niv.2+).',
-      fields: [
-        {id:'qt',  lbl:'Seuil QS (sur 10)', val:'5', t:'number'},
-        {id:'qd',  lbl:'Fenêtre (jours)',   val:'7', t:'number'},
-        {id:'qe',  lbl:'Email',              val:'tommy.dube@cossettemedia.com', t:'email'},
-        {id:'qs2', lbl:'Google Sheet ID',    val:'', t:'text', ph:'ID du Sheet'}
-      ]
-    },
-    pmax: {
-      label: 'PMax Monitor', freq: 'Mer. & Sam. 7h00',
-      desc: 'ROAS réel vs cible (fenêtre de jours configurable). Ajuste tROAS ±10% auto (Niv.2). Scale budget (Niv.3).',
-      fields: [
-        {id:'pr', lbl:'ROAS cible (%)',   val:'400', t:'number'},
-        {id:'pt', lbl:'Tolérance ± (%)', val:'20',  t:'number'},
-        {id:'pd', lbl:'Fenêtre (jours)', val:'30',  t:'number'},
-        {id:'pe', lbl:'Email',            val:'tommy.dube@cossettemedia.com', t:'email'},
-        {id:'ps', lbl:'Google Sheet ID', val:'',    t:'text', ph:'ID du Sheet'}
-      ]
-    }
-  };
+var CFG = {
+budget: {
+label: 'Budget Monitor', freq: 'Toutes les heures',
+desc: 'Surveille dépense vs budget (Search + PMax + Vidéo, budgets partagés agrégés). Email si seuil atteint. Pause auto (Niv.2+).',
+fields: [
+{id:'sw', lbl:'Alerte à (% budget)', val:'85', t:'number'},
+{id:'sp', lbl:'Pause urgence (%)', val:'100', t:'number'},
+{id:'se', lbl:'Email', val:'tommy.dube@cossettemedia.com', t:'email'},
+{id:'ss', lbl:'Google Sheet ID', val:'', t:'text', ph:'Coller l\'ID depuis l\'URL du Sheet'}
+]
+},
+anomaly: {
+label: 'Anomaly Detector', freq: 'Quotidienne 7h00',
+desc: 'Compare J-1 vs 30j (Search + PMax + Vidéo). CTR, CPA, Conv. Garde-fou anti-bruit sur petit volume. Réduit budget si CPA explose (Niv.2+).',
+fields: [
+{id:'ac', lbl:'Seuil CTR (%)', val:'30', t:'number'},
+{id:'ap', lbl:'Seuil CPA (%)', val:'25', t:'number'},
+{id:'amc', lbl:'Min conv./jour pour fiabilité', val:'3', t:'number'},
+{id:'ae', lbl:'Email', val:'tommy.dube@cossettemedia.com', t:'email'},
+{id:'as2', lbl:'Google Sheet ID',val:'', t:'text', ph:'ID du Sheet'}
+]
+},
+searchterms: {
+label: 'Search Terms Miner', freq: 'Lundi 6h00',
+desc: 'Analyse search terms. Sheet + email. Négatifs auto (Niv.2). Exacts auto (Niv.3).',
+fields: [
+{id:'tc', lbl:'Coût sans conv. ($)', val:'50', t:'number'},
+{id:'td', lbl:'Fenêtre (jours)', val:'30', t:'number'},
+{id:'te', lbl:'Email', val:'tommy.dube@cossettemedia.com', t:'email'},
+{id:'ts', lbl:'Google Sheet ID', val:'', t:'text', ph:'ID du Sheet'}
+]
+},
+quality: {
+label: 'Quality Score Tracker', freq: 'Quotidienne 6h00',
+desc: 'QS tous les MC (fenêtre de jours configurable). Alerte + log. Pause MC QS≤3 auto (Niv.2+).',
+fields: [
+{id:'qt', lbl:'Seuil QS (sur 10)', val:'5', t:'number'},
+{id:'qd', lbl:'Fenêtre (jours)', val:'7', t:'number'},
+{id:'qe', lbl:'Email', val:'tommy.dube@cossettemedia.com', t:'email'},
+{id:'qs2', lbl:'Google Sheet ID', val:'', t:'text', ph:'ID du Sheet'}
+]
+},
+pmax: {
+label: 'PMax Monitor', freq: 'Mer. & Sam. 7h00',
+desc: 'ROAS réel vs cible (fenêtre de jours configurable). Ajuste tROAS ±10% auto (Niv.2). Scale budget (Niv.3).',
+fields: [
+{id:'pr', lbl:'ROAS cible (%)', val:'400', t:'number'},
+{id:'pt', lbl:'Tolérance ± (%)', val:'20', t:'number'},
+{id:'pd', lbl:'Fenêtre (jours)', val:'30', t:'number'},
+{id:'pe', lbl:'Email', val:'tommy.dube@cossettemedia.com', t:'email'},
+{id:'ps', lbl:'Google Sheet ID', val:'', t:'text', ph:'ID du Sheet'}
+]
+}
+};
 
-  var cfg  = CFG[type];
-  var niv  = NIVEAUX[type] || 1;
-  var nDesc = {
-    1: '📧 Email + log Google Sheet. Aucune modification dans le compte.',
-    2: '⚙️ Email + log + actions auto sûres (négatifs, pauses, ajustements ≤10%).',
-    3: '🚀 Email + log + toutes les actions auto (enchères, budgets, MC).'
-  };
-  var nLbls = {1:'Niv. 1 — Observe', 2:'Niv. 2 — Agit (sûr)', 3:'Niv. 3 — Agit tout'};
-  var sc = document.getElementById('scripts-content');
-  sc.innerHTML = '';
+var cfg = CFG[type];
+var niv = NIVEAUX[type] || 1;
+var nDesc = {
+1: '📧 Email + log Google Sheet. Aucune modification dans le compte.',
+2: '⚙️ Email + log + actions auto sûres (négatifs, pauses, ajustements ≤10%).',
+3: '🚀 Email + log + toutes les actions auto (enchères, budgets, MC).'
+};
+var nLbls = {1:'Niv. 1 — Observe', 2:'Niv. 2 — Agit (sûr)', 3:'Niv. 3 — Agit tout'};
+var sc = document.getElementById('scripts-content');
+sc.innerHTML = '';
 
-  // ── Card config ──────────────────────────────
-  var card1 = document.createElement('div');
-  card1.className = 'card';
-  card1.style.marginBottom = '10px';
+// ── Card config ──────────────────────────────
+var card1 = document.createElement('div');
+card1.className = 'card';
+card1.style.marginBottom = '10px';
 
-  var body1 = document.createElement('div');
-  body1.className = 'card-body';
+var body1 = document.createElement('div');
+body1.className = 'card-body';
 
-  // Meta info
-  var meta = document.createElement('div');
-  meta.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px';
-  meta.innerHTML =
-    '<div><div class="kpi-l">Script</div><div style="font-size:12px;font-weight:600">' + cfg.label + '</div></div>' +
-    '<div><div class="kpi-l">Fréquence</div><div style="font-size:12px;font-weight:600;color:var(--accent)">' + cfg.freq + '</div></div>' +
-    '<div style="grid-column:span 2"><div class="kpi-l">Description</div><div style="font-size:11px;color:var(--muted2)">' + cfg.desc + '</div></div>';
-  body1.appendChild(meta);
+// Meta info
+var meta = document.createElement('div');
+meta.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px';
+meta.innerHTML =
+'<div><div class="kpi-l">Script</div><div style="font-size:12px;font-weight:600">' + cfg.label + '</div></div>' +
+'<div><div class="kpi-l">Fréquence</div><div style="font-size:12px;font-weight:600;color:var(--accent)">' + cfg.freq + '</div></div>' +
+'<div style="grid-column:span 2"><div class="kpi-l">Description</div><div style="font-size:11px;color:var(--muted2)">' + cfg.desc + '</div></div>';
+body1.appendChild(meta);
 
-  // Niveau selector
-  var nivBox = document.createElement('div');
-  nivBox.style.cssText = 'background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px;margin-bottom:12px';
+// Niveau selector
+var nivBox = document.createElement('div');
+nivBox.style.cssText = 'background:var(--surf2);border:1px solid var(--bord);border-radius:4px;padding:10px;margin-bottom:12px';
 
-  var nivLabel = document.createElement('div');
-  nivLabel.style.cssText = 'font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px';
-  nivLabel.textContent = 'Niveau pour ce script';
-  nivBox.appendChild(nivLabel);
+var nivLabel = document.createElement('div');
+nivLabel.style.cssText = 'font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px';
+nivLabel.textContent = 'Niveau pour ce script';
+nivBox.appendChild(nivLabel);
 
-  var nivBtns = document.createElement('div');
-  nivBtns.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px';
-  [1,2,3].forEach(function(i) {
-    var b = document.createElement('button');
-    b.id = 'nb' + i + '-' + type;
-    b.className = 'btn btn-sm ' + (i === niv ? 'btn-p' : 'btn-s');
-    b.textContent = nLbls[i];
-    b.addEventListener('click', function() { setNiveauScript(type, i); });
-    nivBtns.appendChild(b);
-  });
-  nivBox.appendChild(nivBtns);
+var nivBtns = document.createElement('div');
+nivBtns.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px';
+[1,2,3].forEach(function(i) {
+var b = document.createElement('button');
+b.id = 'nb' + i + '-' + type;
+b.className = 'btn btn-sm ' + (i === niv ? 'btn-p' : 'btn-s');
+b.textContent = nLbls[i];
+b.addEventListener('click', function() { setNiveauScript(type, i); });
+nivBtns.appendChild(b);
+});
+nivBox.appendChild(nivBtns);
 
-  var nivDescEl = document.createElement('div');
-  nivDescEl.id = 'ndesc-' + type;
-  nivDescEl.style.cssText = 'font-size:11px;color:var(--muted2)';
-  nivDescEl.textContent = nDesc[niv];
-  nivBox.appendChild(nivDescEl);
-  body1.appendChild(nivBox);
+var nivDescEl = document.createElement('div');
+nivDescEl.id = 'ndesc-' + type;
+nivDescEl.style.cssText = 'font-size:11px;color:var(--muted2)';
+nivDescEl.textContent = nDesc[niv];
+nivBox.appendChild(nivDescEl);
+body1.appendChild(nivBox);
 
-  // Fields
-  var grid = document.createElement('div');
-  grid.className = 'form-grid';
-  cfg.fields.forEach(function(f) {
-    var wrap = document.createElement('div');
-    wrap.className = 'fg';
-    var lbl = document.createElement('label');
-    lbl.textContent = f.lbl;
-    var inp = document.createElement('input');
-    inp.type = f.t;
-    inp.className = 'fc';
-    inp.id = 'sf-' + f.id;
-    inp.value = f.val;
-    if (f.ph) inp.placeholder = f.ph;
-    wrap.appendChild(lbl);
-    wrap.appendChild(inp);
-    grid.appendChild(wrap);
-  });
-  body1.appendChild(grid);
+// Fields
+var grid = document.createElement('div');
+grid.className = 'form-grid';
+cfg.fields.forEach(function(f) {
+var wrap = document.createElement('div');
+wrap.className = 'fg';
+var lbl = document.createElement('label');
+lbl.textContent = f.lbl;
+var inp = document.createElement('input');
+inp.type = f.t;
+inp.className = 'fc';
+inp.id = 'sf-' + f.id;
+inp.value = f.val;
+if (f.ph) inp.placeholder = f.ph;
+wrap.appendChild(lbl);
+wrap.appendChild(inp);
+grid.appendChild(wrap);
+});
+body1.appendChild(grid);
 
-  // Generate button
-  var genBtn = document.createElement('button');
-  genBtn.className = 'btn btn-p btn-sm';
-  genBtn.textContent = '⚙️ Générer le script';
-  genBtn.addEventListener('click', function() { genScript(type); });
-  body1.appendChild(genBtn);
+// Generate button
+var genBtn = document.createElement('button');
+genBtn.className = 'btn btn-p btn-sm';
+genBtn.textContent = '⚙️ Générer le script';
+genBtn.addEventListener('click', function() { genScript(type); });
+body1.appendChild(genBtn);
 
-  card1.appendChild(body1);
-  sc.appendChild(card1);
+card1.appendChild(body1);
+sc.appendChild(card1);
 
-  // ── Card code ────────────────────────────────
-  var card2 = document.createElement('div');
-  card2.className = 'card';
+// ── Card code ────────────────────────────────
+var card2 = document.createElement('div');
+card2.className = 'card';
 
-  var hdr2 = document.createElement('div');
-  hdr2.className = 'card-hdr';
+var hdr2 = document.createElement('div');
+hdr2.className = 'card-hdr';
 
-  var hdrTitle = document.createElement('div');
-  hdrTitle.className = 'card-title';
-  hdrTitle.textContent = 'JavaScript — Copier dans Google Ads → Tools → Scripts';
+var hdrTitle = document.createElement('div');
+hdrTitle.className = 'card-title';
+hdrTitle.textContent = 'JavaScript — Copier dans Google Ads → Tools → Scripts';
 
-  var copyBtn = document.createElement('button');
-  copyBtn.id = 'copy-btn-' + type;
-  copyBtn.className = 'btn btn-sm btn-s';
-  copyBtn.textContent = '📋 Copier';
-  copyBtn.addEventListener('click', function() { copyCode(type); });
+var copyBtn = document.createElement('button');
+copyBtn.id = 'copy-btn-' + type;
+copyBtn.className = 'btn btn-sm btn-s';
+copyBtn.textContent = '📋 Copier';
+copyBtn.addEventListener('click', function() { copyCode(type); });
 
-  hdr2.appendChild(hdrTitle);
-  hdr2.appendChild(copyBtn);
-  card2.appendChild(hdr2);
+hdr2.appendChild(hdrTitle);
+hdr2.appendChild(copyBtn);
+card2.appendChild(hdr2);
 
-  var body2 = document.createElement('div');
-  body2.style.padding = '0';
-  var codeBlk = document.createElement('div');
-  codeBlk.id = 'sc-' + type;
-  codeBlk.className = 'code-blk';
-  codeBlk.textContent = 'Cliquer ⚙️ Générer ci-dessus.';
-  body2.appendChild(codeBlk);
-  card2.appendChild(body2);
-  sc.appendChild(card2);
+var body2 = document.createElement('div');
+body2.style.padding = '0';
+var codeBlk = document.createElement('div');
+codeBlk.id = 'sc-' + type;
+codeBlk.className = 'code-blk';
+codeBlk.textContent = 'Cliquer ⚙️ Générer ci-dessus.';
+body2.appendChild(codeBlk);
+card2.appendChild(body2);
+sc.appendChild(card2);
 
-  // ── Info bar ─────────────────────────────────
-  var info = document.createElement('div');
-  info.style.cssText = 'background:rgba(71,255,138,.06);border:1px solid rgba(71,255,138,.2);border-radius:4px;padding:9px;margin-top:8px;font-size:11px;color:var(--green)';
-  info.textContent = '✓ Emails reçus : compte · heure · métriques · actions effectuées (Niv.2+) · lien Google Sheet.';
-  sc.appendChild(info);
+// ── Info bar ─────────────────────────────────
+var info = document.createElement('div');
+info.style.cssText = 'background:rgba(71,255,138,.06);border:1px solid rgba(71,255,138,.2);border-radius:4px;padding:9px;margin-top:8px;font-size:11px;color:var(--green)';
+info.textContent = '✓ Emails reçus : compte · heure · métriques · actions effectuées (Niv.2+) · lien Google Sheet.';
+sc.appendChild(info);
 
-  genScript(type);
+genScript(type);
 }
 
 const SCRIPTS={
 budget:(w,s,em,sh,n)=>{n=+n||1;return`// BUDGET MONITOR v5.0 — Tommy Dubé · Cossette Media
 // Niveau ${n} · Fréquence : Toutes les heures
 // CORRIGÉ v5 (2 limites majeures) :
-//  1. Budgets PARTAGÉS: le calcul comparait la dépense d'UNE campagne
-//     contre le budget du GROUPE complet. Regroupe maintenant toutes
-//     les campagnes par ID de budget et additionne leur dépense.
-//  2. AdsApp.campaigns() ne couvre que Search/Display — les campagnes
-//     PMax et Vidéo (souvent les plus gros budgets) étaient INVISIBLES.
-//     Ajout de performanceMaxCampaigns() et videoCampaigns(), avec
-//     dégradation gracieuse si un type n'existe pas dans le compte.
-//  Note: le regroupement par ID de budget évite budget.campaigns(),
-//  qui selon la doc Google ne retourne que les campagnes Search/Display
-//  et manquerait les PMax d'un même budget partagé.
+// 1. Budgets PARTAGÉS: le calcul comparait la dépense d'UNE campagne
+// contre le budget du GROUPE complet. Regroupe maintenant toutes
+// les campagnes par ID de budget et additionne leur dépense.
+// 2. AdsApp.campaigns() ne couvre que Search/Display — les campagnes
+// PMax et Vidéo (souvent les plus gros budgets) étaient INVISIBLES.
+// Ajout de performanceMaxCampaigns() et videoCampaigns(), avec
+// dégradation gracieuse si un type n'existe pas dans le compte.
+// Note: le regroupement par ID de budget évite budget.campaigns(),
+// qui selon la doc Google ne retourne que les campagnes Search/Display
+// et manquerait les PMax d'un même budget partagé.
 const CONFIG={EMAIL:'${em}',SHEET_ID:'${sh}',SEUIL_ALERTE:${w},SEUIL_PAUSE:${s},NIVEAU:${n},COMPTE:AdsApp.currentAccount().getName(),TZ:'America/Toronto'};
 function main(){
-  const budgets={};
-  const iterateurs=[
-    {nom:'Search/Display',fn:function(){return AdsApp.campaigns().withCondition('campaign.status = ENABLED').get();}},
-    {nom:'Performance Max',fn:function(){return AdsApp.performanceMaxCampaigns().withCondition('campaign.status = ENABLED').get();}},
-    {nom:'Vidéo',fn:function(){return AdsApp.videoCampaigns().withCondition('campaign.status = ENABLED').get();}}
-  ];
-  iterateurs.forEach(function(src){
-    let it;
-    try{it=src.fn();}catch(e){Logger.log('Type '+src.nom+' non disponible: '+e.message);return;}
-    while(it.hasNext()){
-      const c=it.next();
-      let budget;
-      try{budget=c.getBudget();}catch(e){continue;}
-      if(!budget)continue;
-      const bId=String(budget.getId());
-      if(!budgets[bId]){
-        let shared=false;
-        try{shared=budget.isExplicitlyShared();}catch(e){}
-        budgets[bId]={bud:budget.getAmount(),dep:0,noms:[],camps:[],shared:shared};
-      }
-      budgets[bId].dep+=c.getStatsFor('TODAY').getCost();
-      budgets[bId].noms.push(c.getName());
-      budgets[bId].camps.push(c);
-    }
-  });
+const budgets={};
+const iterateurs=[
+{nom:'Search/Display',fn:function(){return AdsApp.campaigns().withCondition('campaign.status = ENABLED').get();}},
+{nom:'Performance Max',fn:function(){return AdsApp.performanceMaxCampaigns().withCondition('campaign.status = ENABLED').get();}},
+{nom:'Vidéo',fn:function(){return AdsApp.videoCampaigns().withCondition('campaign.status = ENABLED').get();}}
+];
+iterateurs.forEach(function(src){
+let it;
+try{it=src.fn();}catch(e){Logger.log('Type '+src.nom+' non disponible: '+e.message);return;}
+while(it.hasNext()){
+const c=it.next();
+let budget;
+try{budget=c.getBudget();}catch(e){continue;}
+if(!budget)continue;
+const bId=String(budget.getId());
+if(!budgets[bId]){
+let shared=false;
+try{shared=budget.isExplicitlyShared();}catch(e){}
+budgets[bId]={bud:budget.getAmount(),dep:0,noms:[],camps:[],shared:shared};
+}
+budgets[bId].dep+=c.getStatsFor('TODAY').getCost();
+budgets[bId].noms.push(c.getName());
+budgets[bId].camps.push(c);
+}
+});
 
-  const log=[];
-  Object.keys(budgets).forEach(function(bId){
-    const b=budgets[bId];
-    if(b.bud===0)return;
-    const pct=b.dep/b.bud*100;
-    if(pct<CONFIG.SEUIL_ALERTE)return;
-    const partage=b.noms.length>1;
-    const entry={sev:pct>=CONFIG.SEUIL_PAUSE?'🔴 CRITIQUE':'🟡 ATTENTION',camp:partage?(b.noms.length+' camp. sur budget partagé: '+b.noms.join(', ')).substring(0,150):b.noms[0],dep:b.dep,bud:b.bud,pct:pct,partage:partage,action:''};
-    if(CONFIG.NIVEAU>=2&&pct>=CONFIG.SEUIL_PAUSE){
-      if(!partage){b.camps[0].pause();entry.action='Campagne pausée automatiquement';}
-      else{entry.action='Budget partagé au max — vérifier manuellement (pas de pause auto sur un groupe)';}
-    }
-    log.push(entry);
-  });
+const log=[];
+Object.keys(budgets).forEach(function(bId){
+const b=budgets[bId];
+if(b.bud===0)return;
+const pct=b.dep/b.bud*100;
+if(pct<CONFIG.SEUIL_ALERTE)return;
+const partage=b.noms.length>1;
+const entry={sev:pct>=CONFIG.SEUIL_PAUSE?'🔴 CRITIQUE':'🟡 ATTENTION',camp:partage?(b.noms.length+' camp. sur budget partagé: '+b.noms.join(', ')).substring(0,150):b.noms[0],dep:b.dep,bud:b.bud,pct:pct,partage:partage,action:''};
+if(CONFIG.NIVEAU>=2&&pct>=CONFIG.SEUIL_PAUSE){
+if(!partage){b.camps[0].pause();entry.action='Campagne pausée automatiquement';}
+else{entry.action='Budget partagé au max — vérifier manuellement (pas de pause auto sur un groupe)';}
+}
+log.push(entry);
+});
 
-  if(AdsApp.getExecutionInfo().isPreview()){
-    Logger.log('PREVIEW — aucun courriel/Sheet écrit (évite les doublons). '+log.length+' alertes détectées.');
-  }else{
-    if(log.length)sendEmail(log);
-    if(CONFIG.SHEET_ID!=='VOTRE_SHEET_ID')logSheet(log);
-  }
-  Logger.log('Budget Monitor: '+Object.keys(budgets).length+' budgets analysés · '+log.length+' alertes');
+if(log.length)sendEmail(log);
+if(CONFIG.SHEET_ID!=='VOTRE_SHEET_ID')logSheet(log);
+Logger.log('Budget Monitor: '+Object.keys(budgets).length+' budgets analysés · '+log.length+' alertes');
 }
 function sendEmail(log){
-  const crit=log.filter(e=>e.sev.includes('CRITIQUE')).length;
-  const sub='[Budget Niv.${n}] '+CONFIG.COMPTE+' — '+crit+' critique(s)';
-  let body=CONFIG.COMPTE+'\\n'+new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ})+'\\n\\n';
-  log.forEach(e=>{body+=e.sev+(e.partage?' 🔗 PARTAGÉ':'')+' · '+e.camp.substring(0,90)+'\\n  $'+e.dep.toFixed(2)+' / $'+e.bud.toFixed(2)+' ('+e.pct.toFixed(0)+'%)\\n'+(e.action?'  → '+e.action+'\\n':'')+'\\n';});
-  MailApp.sendEmail({to:CONFIG.EMAIL,subject:sub,body});
+const crit=log.filter(e=>e.sev.includes('CRITIQUE')).length;
+const sub='[Budget Niv.${n}] '+CONFIG.COMPTE+' — '+crit+' critique(s)';
+let body=CONFIG.COMPTE+'\\n'+new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ})+'\\n\\n';
+log.forEach(e=>{body+=e.sev+(e.partage?' 🔗 PARTAGÉ':'')+' · '+e.camp.substring(0,90)+'\\n $'+e.dep.toFixed(2)+' / $'+e.bud.toFixed(2)+' ('+e.pct.toFixed(0)+'%)\\n'+(e.action?' → '+e.action+'\\n':'')+'\\n';});
+MailApp.sendEmail({to:CONFIG.EMAIL,subject:sub,body});
 }
 function logSheet(log){
-  try{
-    const ss=SpreadsheetApp.openById(CONFIG.SHEET_ID);
-    let sh=ss.getSheetByName('Budget Log')||ss.insertSheet('Budget Log');
-    if(sh.getLastRow()===0)sh.appendRow(['Date','Campagne(s)','Sévérité','Partagé','Dépense','Budget','%','Action']);
-    const d=new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ});
-    log.forEach(e=>sh.appendRow([d,e.camp.substring(0,90),e.sev,e.partage?'Oui':'Non',e.dep.toFixed(2),e.bud.toFixed(2),e.pct.toFixed(1)+'%',e.action||'']));
-  }catch(err){Logger.log('Sheet: '+err.message);}
+try{
+const ss=SpreadsheetApp.openById(CONFIG.SHEET_ID);
+let sh=ss.getSheetByName('Budget Log')||ss.insertSheet('Budget Log');
+if(sh.getLastRow()===0)sh.appendRow(['Date','Campagne(s)','Sévérité','Partagé','Dépense','Budget','%','Action']);
+const d=new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ});
+log.forEach(e=>sh.appendRow([d,e.camp.substring(0,90),e.sev,e.partage?'Oui':'Non',e.dep.toFixed(2),e.bud.toFixed(2),e.pct.toFixed(1)+'%',e.action||'']));
+}catch(err){Logger.log('Sheet: '+err.message);}
 }`;},
 
-anomaly:(ctr,cpa,minConv,em,sh,n)=>{n=+n||1;return`// ANOMALY DETECTOR v5.0 — Tommy Dubé · Cossette Media
-// Niveau ${n} · Fréquence : Quotidienne 7h00
-// CORRIGÉ (3 corrections cumulées) :
-//  1. Le CPA de référence divisait un ratio déjà calculé par 28 en trop.
-//  2. Garde-fou anti-bruit ajouté (MIN_CONV_PAR_JOUR) — une campagne à
-//     0.3 conv/jour tombe à zéro souvent par pur hasard statistique.
-//  3. AdsApp.campaigns() ne couvre que Search/Display — les campagnes
-//     PMax et Vidéo étaient INVISIBLES à la détection d'anomalies.
-//     Ajout de performanceMaxCampaigns() et videoCampaigns().
-const CONFIG={EMAIL:'${em}',SHEET_ID:'${sh}',SEUIL_CTR:${ctr},SEUIL_CPA:${cpa},SEUIL_CONV:40,MIN_BASE_CONV_FENETRE:5,MIN_CONV_PAR_JOUR:${minConv},NIVEAU:${n},COMPTE:AdsApp.currentAccount().getName(),TZ:'America/Toronto'};
+anomaly:(ctr,cpa,minConv,em,sh,n)=>{n=+n||1;return`// ANOMALY DETECTOR v5 — Tommy Dubé · Cossette Media
+// Fréquence : Quotidienne 7h00 · LECTURE SEULE (aucune action auto)
+// Logique v5 (déployée SAQ + TQ juillet 2026) :
+// 1. Compare AVANT-HIER (J-2) vs base 28 jours (J-30 → J-3) —
+//    les conversions GA4 importées ont 24-48h de délai; comparer
+//    "hier" génère de fausses alertes chaque matin.
+// 2. CPA de base = coût total ÷ conversions totales (bug ÷28 retiré).
+// 3. Garde anti-bruit (MIN_BASE_CONV_FENETRE, MIN_CONV_PAR_JOUR).
+// 4. Couverture Search/Display + Performance Max + Vidéo.
+// 5. Email "✅ rien à signaler" quand tout est calme.
+// 6. Aucune modification du compte, à aucun niveau — les décisions
+//    (budgets, pauses, négatifs) restent humaines. Doctrine Cat.3.
+const CONFIG={EMAIL:'${em}',SHEET_ID:'${sh}',ONGLET:'Anomalies',SEUIL_CTR:${ctr},SEUIL_CPA:${cpa},SEUIL_CONV:40,MIN_IMP:100,MIN_BASE_CONV_FENETRE:5,MIN_CONV_PAR_JOUR:${minConv},SEND_OK_EMAIL:true,COMPTE:AdsApp.currentAccount().getName(),TZ:'America/Toronto'};
+
 function main(){
-  const anomalies=[];
-  const iterateurs=[
-    {nom:'Search/Display',fn:function(){return AdsApp.campaigns().withCondition('campaign.status = ENABLED').get();}},
-    {nom:'Performance Max',fn:function(){return AdsApp.performanceMaxCampaigns().withCondition('campaign.status = ENABLED').get();}},
-    {nom:'Vidéo',fn:function(){return AdsApp.videoCampaigns().withCondition('campaign.status = ENABLED').get();}}
-  ];
-  iterateurs.forEach(function(src){
-    let it;
-    try{it=src.fn();}catch(e){Logger.log('Type '+src.nom+' non disponible: '+e.message);return;}
-    while(it.hasNext()){
-      const c=it.next();
-      const base=c.getStatsFor('LAST_30_DAYS'),hier=c.getStatsFor('YESTERDAY');
-      if(hier.getImpressions()<100)continue;
-      const bCtr=base.getCtr(),bCpa=base.getConversions()>0?base.getCost()/base.getConversions():0;
-      const bConv=base.getConversions()/30,hCtr=hier.getCtr();
-      const hCpa=hier.getConversions()>0?hier.getCost()/hier.getConversions():0,hConv=hier.getConversions();
-      const assezVolumeCpa=base.getConversions()>=CONFIG.MIN_BASE_CONV_FENETRE;
-      const assezVolumeConv=bConv>=CONFIG.MIN_CONV_PAR_JOUR;
-      [{m:'CTR',b:bCtr,h:hCtr,s:CONFIG.SEUIL_CTR,d:'baisse',ok:true},{m:'CPA',b:bCpa,h:hCpa,s:CONFIG.SEUIL_CPA,d:'hausse',ok:assezVolumeCpa},{m:'Conv.',b:bConv,h:hConv,s:CONFIG.SEUIL_CONV,d:'baisse',ok:assezVolumeConv}].forEach(ck=>{
-        if(!ck.b)return;
-        if(!ck.ok)return;
-        const delta=(ck.h-ck.b)/ck.b*100;
-        const hit=ck.d==='baisse'?delta<-ck.s:delta>ck.s;
-        if(!hit)return;
-        let action='';
-        if(CONFIG.NIVEAU>=2&&ck.m==='CPA'&&Math.abs(delta)>ck.s*2&&c.getBudget().getAmount()>10){
-          const nb=c.getBudget().getAmount()*0.9;c.getBudget().setAmount(nb);
-          action='Budget -10% → $'+nb.toFixed(2);
-        }
-        anomalies.push({camp:c.getName().substring(0,60),m:ck.m,b:ck.b.toFixed(2),h:ck.h.toFixed(2),delta:delta.toFixed(1)+'%',sev:Math.abs(delta)>ck.s*2?'🔴 CRITIQUE':'🟡 ATTENTION',action});
-      });
-    }
-  });
-  Logger.log(anomalies.length+' anomalies');
-  if(AdsApp.getExecutionInfo().isPreview()){Logger.log('PREVIEW — aucun courriel/Sheet écrit (évite les doublons).');return;}
-  if(anomalies.length){sendEmail(anomalies);if(CONFIG.SHEET_ID!=='VOTRE_SHEET_ID')logSheet(anomalies);}
+const anomalies=[];
+const fmt=d=>Utilities.formatDate(d,CONFIG.TZ,'yyyyMMdd');
+const now=new Date();
+const j2=new Date(now); j2.setDate(j2.getDate()-2);
+const debutBase=new Date(now); debutBase.setDate(debutBase.getDate()-30);
+const finBase=new Date(now); finBase.setDate(finBase.getDate()-3);
+const iterateurs=[
+{nom:'Search/Display',fn:function(){return AdsApp.campaigns().withCondition('campaign.status = ENABLED').get();}},
+{nom:'Performance Max',fn:function(){return AdsApp.performanceMaxCampaigns().withCondition('campaign.status = ENABLED').get();}},
+{nom:'Vidéo',fn:function(){return AdsApp.videoCampaigns().withCondition('campaign.status = ENABLED').get();}}
+];
+iterateurs.forEach(function(src){
+let it;
+try{it=src.fn();}catch(e){Logger.log('Type '+src.nom+' non disponible: '+e.message);return;}
+while(it.hasNext()){
+const c=it.next();
+const base=c.getStatsFor(fmt(debutBase),fmt(finBase));
+const rec=c.getStatsFor(fmt(j2),fmt(j2));
+if(rec.getImpressions()<CONFIG.MIN_IMP)continue;
+const bConvTotal=base.getConversions();
+const bCtr=base.getCtr();
+const bCpa=bConvTotal>0?base.getCost()/bConvTotal:0;
+const bConv=bConvTotal/28;
+const rCtr=rec.getCtr();
+const rConv=rec.getConversions();
+const rCpa=rConv>0?rec.getCost()/rConv:0;
+const assezVolumeCpa=bConvTotal>=CONFIG.MIN_BASE_CONV_FENETRE;
+const assezVolumeConv=bConv>=CONFIG.MIN_CONV_PAR_JOUR;
+[{m:'CTR',b:bCtr,h:rCtr,s:CONFIG.SEUIL_CTR,d:'baisse',ok:true},
+{m:'CPA',b:bCpa,h:rCpa,s:CONFIG.SEUIL_CPA,d:'hausse',ok:assezVolumeCpa&&rConv>0},
+{m:'Conv.',b:bConv,h:rConv,s:CONFIG.SEUIL_CONV,d:'baisse',ok:assezVolumeConv}].forEach(ck=>{
+if(!ck.b||!ck.ok)return;
+const delta=(ck.h-ck.b)/ck.b*100;
+const hit=ck.d==='baisse'?delta<-ck.s:delta>ck.s;
+if(!hit)return;
+anomalies.push({camp:c.getName().substring(0,60),canal:src.nom,m:ck.m,b:ck.b.toFixed(2),h:ck.h.toFixed(2),delta:delta.toFixed(1)+'%',sev:Math.abs(delta)>ck.s*2?'🔴 CRITIQUE':'🟡 ATTENTION'});
+});
 }
-function sendEmail(a){
-  const sub='[Anomalie Niv.${n}] '+CONFIG.COMPTE+' — '+a.filter(x=>x.sev.includes('CRITIQUE')).length+' critique(s)';
-  let body=CONFIG.COMPTE+'\\n'+new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ})+'\\n\\n';
-  a.forEach(x=>{body+=x.sev+' · '+x.camp+'\\n  '+x.m+': '+x.b+' → '+x.h+' ('+x.delta+')'+(x.action?'\\n  → '+x.action:'')+'\\n\\n';});
-  MailApp.sendEmail({to:CONFIG.EMAIL,subject:sub,body});
+});
+Logger.log(anomalies.length+' anomalies (jour analysé: '+fmt(j2)+')');
+if(AdsApp.getExecutionInfo().isPreview()){Logger.log('PREVIEW — aucun courriel/Sheet écrit.');return;}
+if(anomalies.length){
+sendEmail(anomalies,fmt(j2));
+if(CONFIG.SHEET_ID!=='VOTRE_SHEET_ID')logSheet(anomalies);
+}else if(CONFIG.SEND_OK_EMAIL){
+MailApp.sendEmail({to:CONFIG.EMAIL,subject:'[Anomaly ✅] '+CONFIG.COMPTE+' — rien à signaler',body:CONFIG.COMPTE+'\\nJour analysé: avant-hier ('+fmt(j2)+')\\nAucune anomalie vs base 28 jours.'});
+}
+}
+function sendEmail(a,jour){
+const sub='[ANOMALIE] '+CONFIG.COMPTE+' — '+a.filter(x=>x.sev.includes('CRITIQUE')).length+' critique(s) · '+a.length+' total';
+let body=CONFIG.COMPTE+' · Jour analysé: '+jour+' (avant-hier)\\n'+new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ})+'\\n\\n';
+a.forEach(x=>{body+=x.sev+' · ['+x.canal+'] '+x.camp+'\\n '+x.m+': '+x.b+' → '+x.h+' ('+x.delta+')\\n\\n';});
+body+='Note: comparaison sur avant-hier pour laisser le temps à l\\'import GA4 (24-48h).';
+MailApp.sendEmail({to:CONFIG.EMAIL,subject:sub,body});
 }
 function logSheet(a){
-  try{
-    const ss=SpreadsheetApp.openById(CONFIG.SHEET_ID);
-    let sh=ss.getSheetByName('Anomalies')||ss.insertSheet('Anomalies');
-    if(sh.getLastRow()===0)sh.appendRow(['Date','Campagne','Métrique','Base','Hier','Delta','Sévérité','Action']);
-    const d=new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ});
-    a.forEach(x=>sh.appendRow([d,x.camp,x.m,x.b,x.h,x.delta,x.sev,x.action||'']));
-  }catch(err){Logger.log('Sheet: '+err.message);}
+try{
+const ss=SpreadsheetApp.openById(CONFIG.SHEET_ID);
+let sh=ss.getSheetByName(CONFIG.ONGLET)||ss.insertSheet(CONFIG.ONGLET);
+if(sh.getLastRow()===0)sh.appendRow(['Date','Campagne','Métrique','Base','J-2','Delta','Sévérité','Action']);
+const d=new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ});
+a.forEach(x=>sh.appendRow([d,x.camp+' ['+x.canal+']',x.m,x.b,x.h,x.delta,x.sev,'']));
+}catch(err){Logger.log('Sheet: '+err.message);}
 }`;},
 
 searchterms:(cost,days,em,sh,n)=>{n=+n||1;return`// SEARCH TERMS MINER v3.1 — Tommy Dubé · Cossette Media
 // Niveau ${n} · Fréquence : Lundi 6h00
 // CORRIGÉ (2 cas invisibles fermés) :
-//  1. Conversion partielle (ex. 0.5, 1.3 — attribution fractionnée)
-//     ne tombait dans aucune catégorie. -> "À Surveiller".
-//  2. Terme avec 2+ conversions MAIS CPA >= 100$ (il convertit, mais
-//     cher) disparaissait aussi silencieusement. -> "À Surveiller".
+// 1. Conversion partielle (ex. 0.5, 1.3 — attribution fractionnée)
+// ne tombait dans aucune catégorie. -> "À Surveiller".
+// 2. Terme avec 2+ conversions MAIS CPA >= 100$ (il convertit, mais
+// cher) disparaissait aussi silencieusement. -> "À Surveiller".
 // La catégorie "À Surveiller" est purement informative — aucune
 // action automatique n'y est jamais liée, même au Niveau 3.
 const CONFIG={EMAIL:'${em}',SHEET_ID:'${sh}',COUT_SEUIL:${cost},FENETRE:${days},MIN_IMP:50,NIVEAU:${n},COMPTE:AdsApp.currentAccount().getName(),TZ:'America/Toronto'};
 function main(){
-  const add=[],neg=[],opp=[],watch=[];let negsOk=0,exactsOk=0;
-  const q=\`SELECT campaign.id,campaign.name,ad_group.id,ad_group.name,search_term_view.search_term,metrics.impressions,metrics.clicks,metrics.cost_micros,metrics.conversions,metrics.ctr FROM search_term_view WHERE segments.date DURING LAST_${days}_DAYS AND metrics.impressions>=${50} ORDER BY metrics.cost_micros DESC LIMIT 500\`;
-  const res=AdsApp.search(q);
-  while(res.hasNext()){
-    const row=res.next();
-    const terme=row.searchTermView.searchTerm,cout=row.metrics.costMicros/1e6,conv=row.metrics.conversions,imp=row.metrics.impressions,ctr=row.metrics.ctr;
-    const entry={terme,cout:cout.toFixed(2),conv,imp,ctr:(ctr*100).toFixed(2)+'%',campNom:row.campaign.name.substring(0,50),campId:row.campaign.id,agId:row.adGroup.id};
-    if(conv>=2&&cout>0&&cout/conv<100)add.push(entry);
-    else if(cout>CONFIG.COUT_SEUIL&&conv===0)neg.push(entry);
-    else if(imp>200&&ctr>0.05&&conv===0)opp.push(entry);
-    else if(conv>0)watch.push(entry);
-  }
-  if(CONFIG.NIVEAU>=2)neg.forEach(t=>{try{const it=AdsApp.campaigns().withIds([t.campId]).get();if(it.hasNext()){it.next().createNegativeKeyword(t.terme);negsOk++;}}catch(e){Logger.log('Neg err: '+e.message);}});
-  if(CONFIG.NIVEAU>=3)add.slice(0,10).forEach(t=>{try{const it=AdsApp.adGroups().withIds([t.agId]).get();if(it.hasNext()){it.next().keywords().newKeywordBuilder().withText('['+t.terme+']').withCpc(1.0).build();exactsOk++;}}catch(e){Logger.log('Exact err: '+e.message);}});
-  Logger.log('Négatifs: '+negsOk+' · Exacts: '+exactsOk+' · À surveiller: '+watch.length);
-  if(AdsApp.getExecutionInfo().isPreview()){Logger.log('PREVIEW — aucun courriel/Sheet écrit (évite les doublons).');return;}
-  if(CONFIG.SHEET_ID!=='VOTRE_SHEET_ID')writeSheet(add,neg,opp,watch);
-  sendEmail(add,neg,opp,watch,negsOk,exactsOk);
+const add=[],neg=[],opp=[],watch=[];let negsOk=0,exactsOk=0;
+const q=\`SELECT campaign.id,campaign.name,ad_group.id,ad_group.name,search_term_view.search_term,metrics.impressions,metrics.clicks,metrics.cost_micros,metrics.conversions,metrics.ctr FROM search_term_view WHERE segments.date DURING LAST_${days}_DAYS AND metrics.impressions>=${50} ORDER BY metrics.cost_micros DESC LIMIT 500\`;
+const res=AdsApp.search(q);
+while(res.hasNext()){
+const row=res.next();
+const terme=row.searchTermView.searchTerm,cout=row.metrics.costMicros/1e6,conv=row.metrics.conversions,imp=row.metrics.impressions,ctr=row.metrics.ctr;
+const entry={terme,cout:cout.toFixed(2),conv,imp,ctr:(ctr*100).toFixed(2)+'%',campNom:row.campaign.name.substring(0,50),campId:row.campaign.id,agId:row.adGroup.id};
+if(conv>=2&&cout>0&&cout/conv<100)add.push(entry);
+else if(cout>CONFIG.COUT_SEUIL&&conv===0)neg.push(entry);
+else if(imp>200&&ctr>0.05&&conv===0)opp.push(entry);
+else if(conv>0)watch.push(entry);
+}
+if(CONFIG.NIVEAU>=2)neg.forEach(t=>{try{const it=AdsApp.campaigns().withIds([t.campId]).get();if(it.hasNext()){it.next().createNegativeKeyword(t.terme);negsOk++;}}catch(e){Logger.log('Neg err: '+e.message);}});
+if(CONFIG.NIVEAU>=3)add.slice(0,10).forEach(t=>{try{const it=AdsApp.adGroups().withIds([t.agId]).get();if(it.hasNext()){it.next().keywords().newKeywordBuilder().withText('['+t.terme+']').withCpc(1.0).build();exactsOk++;}}catch(e){Logger.log('Exact err: '+e.message);}});
+Logger.log('Négatifs: '+negsOk+' · Exacts: '+exactsOk+' · À surveiller: '+watch.length);
+if(CONFIG.SHEET_ID!=='VOTRE_SHEET_ID')writeSheet(add,neg,opp,watch);
+sendEmail(add,neg,opp,watch,negsOk,exactsOk);
 }
 function writeSheet(add,neg,opp,watch){
-  try{
-    const ss=SpreadsheetApp.openById(CONFIG.SHEET_ID),d=new Date().toLocaleDateString('fr-CA');
-    const w=(nom,data,hdrs)=>{let sh=ss.getSheetByName(nom)||ss.insertSheet(nom);sh.clearContents();sh.appendRow(hdrs);data.forEach(r=>sh.appendRow([d,r.terme,r.campNom,r.conv||0,r.cout,r.imp,r.ctr]));};
-    w('Ajouter Exact',add,['Date','Terme','Campagne','Conv.','Coût($)','Imp.','CTR']);
-    w('Négatifs',neg,['Date','Terme','Campagne','Conv.','Coût($)','Imp.','CTR']);
-    w('Opportunités',opp,['Date','Terme','Campagne','Conv.','Coût($)','Imp.','CTR']);
-    w('À Surveiller',watch,['Date','Terme','Campagne','Conv.','Coût($)','Imp.','CTR']);
-  }catch(err){Logger.log('Sheet: '+err.message);}
+try{
+const ss=SpreadsheetApp.openById(CONFIG.SHEET_ID),d=new Date().toLocaleDateString('fr-CA');
+const w=(nom,data,hdrs)=>{let sh=ss.getSheetByName(nom)||ss.insertSheet(nom);sh.clearContents();sh.appendRow(hdrs);data.forEach(r=>sh.appendRow([d,r.terme,r.campNom,r.conv||0,r.cout,r.imp,r.ctr]));};
+w('Ajouter Exact',add,['Date','Terme','Campagne','Conv.','Coût($)','Imp.','CTR']);
+w('Négatifs',neg,['Date','Terme','Campagne','Conv.','Coût($)','Imp.','CTR']);
+w('Opportunités',opp,['Date','Terme','Campagne','Conv.','Coût($)','Imp.','CTR']);
+w('À Surveiller',watch,['Date','Terme','Campagne','Conv.','Coût($)','Imp.','CTR']);
+}catch(err){Logger.log('Sheet: '+err.message);}
 }
 function sendEmail(add,neg,opp,watch,nOk,eOk){
-  const sub='[Search Terms Niv.${n}] '+CONFIG.COMPTE+' — '+neg.length+' négatifs · '+add.length+' exacts';
-  let body=CONFIG.COMPTE+'\\nNiveau ${n}\\n'+new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ})+'\\n\\n';
-  if(CONFIG.NIVEAU>=2)body+='✓ '+nOk+' négatifs ajoutés auto\\n'+(CONFIG.NIVEAU>=3?'✓ '+eOk+' exacts ajoutés auto\\n':'')+'\\n';
-  body+='=== À AJOUTER EN EXACT ('+add.length+') ===\\n';
-  add.slice(0,10).forEach(t=>body+='['+t.terme+'] — '+t.conv+' conv. · $'+t.cout+'\\n');
-  body+='\\n=== NÉGATIFS ('+neg.length+') ===\\n';
-  neg.slice(0,15).forEach(t=>body+=t.terme+' — $'+t.cout+' gaspillé\\n');
-  if(watch.length){
-    body+='\\n=== À SURVEILLER — conversion partielle ou CPA élevé ('+watch.length+') ===\\n';
-    watch.slice(0,10).forEach(t=>body+=t.terme+' — '+t.conv+' conv. · $'+t.cout+' (informatif seulement, aucune action auto)\\n');
-  }
-  if(CONFIG.SHEET_ID!=='VOTRE_SHEET_ID')body+='\\n→ Sheet: https://docs.google.com/spreadsheets/d/'+CONFIG.SHEET_ID;
-  MailApp.sendEmail({to:CONFIG.EMAIL,subject:sub,body});
+const sub='[Search Terms Niv.${n}] '+CONFIG.COMPTE+' — '+neg.length+' négatifs · '+add.length+' exacts';
+let body=CONFIG.COMPTE+'\\nNiveau ${n}\\n'+new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ})+'\\n\\n';
+if(CONFIG.NIVEAU>=2)body+='✓ '+nOk+' négatifs ajoutés auto\\n'+(CONFIG.NIVEAU>=3?'✓ '+eOk+' exacts ajoutés auto\\n':'')+'\\n';
+body+='=== À AJOUTER EN EXACT ('+add.length+') ===\\n';
+add.slice(0,10).forEach(t=>body+='['+t.terme+'] — '+t.conv+' conv. · $'+t.cout+'\\n');
+body+='\\n=== NÉGATIFS ('+neg.length+') ===\\n';
+neg.slice(0,15).forEach(t=>body+=t.terme+' — $'+t.cout+' gaspillé\\n');
+if(watch.length){
+body+='\\n=== À SURVEILLER — conversion partielle ou CPA élevé ('+watch.length+') ===\\n';
+watch.slice(0,10).forEach(t=>body+=t.terme+' — '+t.conv+' conv. · $'+t.cout+' (informatif seulement, aucune action auto)\\n');
+}
+if(CONFIG.SHEET_ID!=='VOTRE_SHEET_ID')body+='\\n→ Sheet: https://docs.google.com/spreadsheets/d/'+CONFIG.SHEET_ID;
+MailApp.sendEmail({to:CONFIG.EMAIL,subject:sub,body});
 }`;},
 
 quality:(thresh,days,em,sh,n)=>{n=+n||1;return`// QUALITY SCORE TRACKER v3.1 — Tommy Dubé · Cossette Media
@@ -1213,42 +1222,41 @@ quality:(thresh,days,em,sh,n)=>{n=+n||1;return`// QUALITY SCORE TRACKER v3.1 —
 // probablement tout l'historique du compte). Fenêtre explicite ajoutée.
 const CONFIG={EMAIL:'${em}',SHEET_ID:'${sh}',QS_SEUIL:${thresh},QS_PAUSE:3,FENETRE_JOURS:${days},NIVEAU:${n},COMPTE:AdsApp.currentAccount().getName(),TZ:'America/Toronto'};
 function main(){
-  const prob=[];const dist={};for(let i=1;i<=10;i++)dist[i]=0;let pauses=0;
-  const q=\`SELECT campaign.name,ad_group.name,ad_group_criterion.keyword.text,ad_group_criterion.quality_info.quality_score,ad_group_criterion.quality_info.creative_quality_score,ad_group_criterion.quality_info.post_click_quality_score,ad_group_criterion.quality_info.search_predicted_ctr,metrics.impressions,metrics.cost_micros,metrics.conversions FROM keyword_view WHERE campaign.status=ENABLED AND ad_group.status=ENABLED AND ad_group_criterion.status=ENABLED AND metrics.impressions>100 AND segments.date DURING LAST_${days}_DAYS ORDER BY metrics.impressions DESC LIMIT 1000\`;
-  const res=AdsApp.search(q);
-  while(res.hasNext()){
-    const row=res.next();
-    const qs=row.adGroupCriterion.qualityInfo.qualityScore||0;
-    if(qs>=1&&qs<=10)dist[qs]++;
-    if(!qs||qs>CONFIG.QS_SEUIL)continue;
-    const cout=(row.metrics.costMicros/1e6).toFixed(2);
-    let action='';
-    if(CONFIG.NIVEAU>=2&&qs<=CONFIG.QS_PAUSE&&parseFloat(cout)>10){action='Pausé auto (QS '+qs+')';pauses++;}
-    prob.push({kw:row.adGroupCriterion.keyword.text,camp:row.campaign.name.substring(0,50),groupe:row.adGroup.name,qs,cout,imp:row.metrics.impressions,conv:row.metrics.conversions,ctrQs:row.adGroupCriterion.qualityInfo.searchPredictedCtr||'N/A',pert:row.adGroupCriterion.qualityInfo.creativeQualityScore||'N/A',lp:row.adGroupCriterion.qualityInfo.postClickQualityScore||'N/A',action});
-  }
-  Logger.log('QS ≤ ${thresh}: '+prob.length+' · Pausés: '+pauses);
-  if(AdsApp.getExecutionInfo().isPreview()){Logger.log('PREVIEW — aucun courriel/Sheet écrit (évite les doublons).');return;}
-  if(CONFIG.SHEET_ID!=='VOTRE_SHEET_ID')logSheet(prob,dist,pauses);
-  if(prob.length)sendEmail(prob,pauses);
+const prob=[];const dist={};for(let i=1;i<=10;i++)dist[i]=0;let pauses=0;
+const q=\`SELECT campaign.name,ad_group.name,ad_group_criterion.keyword.text,ad_group_criterion.quality_info.quality_score,ad_group_criterion.quality_info.creative_quality_score,ad_group_criterion.quality_info.post_click_quality_score,ad_group_criterion.quality_info.search_predicted_ctr,metrics.impressions,metrics.cost_micros,metrics.conversions FROM keyword_view WHERE campaign.status=ENABLED AND ad_group.status=ENABLED AND ad_group_criterion.status=ENABLED AND metrics.impressions>100 AND segments.date DURING LAST_${days}_DAYS ORDER BY metrics.impressions DESC LIMIT 1000\`;
+const res=AdsApp.search(q);
+while(res.hasNext()){
+const row=res.next();
+const qs=row.adGroupCriterion.qualityInfo.qualityScore||0;
+if(qs>=1&&qs<=10)dist[qs]++;
+if(!qs||qs>CONFIG.QS_SEUIL)continue;
+const cout=(row.metrics.costMicros/1e6).toFixed(2);
+let action='';
+if(CONFIG.NIVEAU>=2&&qs<=CONFIG.QS_PAUSE&&parseFloat(cout)>10){action='Pausé auto (QS '+qs+')';pauses++;}
+prob.push({kw:row.adGroupCriterion.keyword.text,camp:row.campaign.name.substring(0,50),groupe:row.adGroup.name,qs,cout,imp:row.metrics.impressions,conv:row.metrics.conversions,ctrQs:row.adGroupCriterion.qualityInfo.searchPredictedCtr||'N/A',pert:row.adGroupCriterion.qualityInfo.creativeQualityScore||'N/A',lp:row.adGroupCriterion.qualityInfo.postClickQualityScore||'N/A',action});
+}
+Logger.log('QS ≤ ${thresh}: '+prob.length+' · Pausés: '+pauses);
+if(CONFIG.SHEET_ID!=='VOTRE_SHEET_ID')logSheet(prob,dist,pauses);
+if(prob.length)sendEmail(prob,pauses);
 }
 function logSheet(prob,dist,pauses){
-  try{
-    const ss=SpreadsheetApp.openById(CONFIG.SHEET_ID),d=new Date().toLocaleDateString('fr-CA');
-    let sh=ss.getSheetByName('Quality Score')||ss.insertSheet('Quality Score');
-    if(sh.getLastRow()===0)sh.appendRow(['Date','Mot-clé','Campagne','QS','Imp.','Coût($)','CTR attendu','Pertinence','LP','Action']);
-    prob.forEach(p=>sh.appendRow([d,p.kw,p.camp,p.qs,p.imp,p.cout,p.ctrQs,p.pert,p.lp,p.action||'']));
-    let sd=ss.getSheetByName('Dist. QS')||ss.insertSheet('Dist. QS');
-    if(sd.getLastRow()===0)sd.appendRow(['Date','QS1','QS2','QS3','QS4','QS5','QS6','QS7','QS8','QS9','QS10','Pausés']);
-    sd.appendRow([d,dist[1],dist[2],dist[3],dist[4],dist[5],dist[6],dist[7],dist[8],dist[9],dist[10],pauses]);
-  }catch(err){Logger.log('Sheet: '+err.message);}
+try{
+const ss=SpreadsheetApp.openById(CONFIG.SHEET_ID),d=new Date().toLocaleDateString('fr-CA');
+let sh=ss.getSheetByName('Quality Score')||ss.insertSheet('Quality Score');
+if(sh.getLastRow()===0)sh.appendRow(['Date','Mot-clé','Campagne','QS','Imp.','Coût($)','CTR attendu','Pertinence','LP','Action']);
+prob.forEach(p=>sh.appendRow([d,p.kw,p.camp,p.qs,p.imp,p.cout,p.ctrQs,p.pert,p.lp,p.action||'']));
+let sd=ss.getSheetByName('Dist. QS')||ss.insertSheet('Dist. QS');
+if(sd.getLastRow()===0)sd.appendRow(['Date','QS1','QS2','QS3','QS4','QS5','QS6','QS7','QS8','QS9','QS10','Pausés']);
+sd.appendRow([d,dist[1],dist[2],dist[3],dist[4],dist[5],dist[6],dist[7],dist[8],dist[9],dist[10],pauses]);
+}catch(err){Logger.log('Sheet: '+err.message);}
 }
 function sendEmail(prob,pauses){
-  const sub='[QS Niv.${n}] '+CONFIG.COMPTE+' — '+prob.length+' MC QS ≤ ${thresh}'+(pauses?' · '+pauses+' pausés':'');
-  let body=CONFIG.COMPTE+'\\nNiveau ${n}\\n'+new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ})+'\\n\\n';
-  if(CONFIG.NIVEAU>=2&&pauses>0)body+='✓ '+pauses+' mots-clés pausés auto (QS ≤ 3)\\n\\n';
-  prob.sort((a,b)=>parseFloat(b.cout)-parseFloat(a.cout)).slice(0,20).forEach(p=>{body+='QS '+p.qs+'/10 · ['+p.kw+']\\n  Camp: '+p.camp+'\\n  Coût: $'+p.cout+' · CTR: '+p.ctrQs+' · LP: '+p.lp+(p.action?'\\n  → '+p.action:'')+'\\n\\n';});
-  body+='ACTIONS:\\n→ CTR bas → revoir headlines RSA\\n→ Pertinence faible → regrouper MC par intention\\n→ LP faible → améliorer cohérence annonce↔page';
-  MailApp.sendEmail({to:CONFIG.EMAIL,subject:sub,body});
+const sub='[QS Niv.${n}] '+CONFIG.COMPTE+' — '+prob.length+' MC QS ≤ ${thresh}'+(pauses?' · '+pauses+' pausés':'');
+let body=CONFIG.COMPTE+'\\nNiveau ${n}\\n'+new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ})+'\\n\\n';
+if(CONFIG.NIVEAU>=2&&pauses>0)body+='✓ '+pauses+' mots-clés pausés auto (QS ≤ 3)\\n\\n';
+prob.sort((a,b)=>parseFloat(b.cout)-parseFloat(a.cout)).slice(0,20).forEach(p=>{body+='QS '+p.qs+'/10 · ['+p.kw+']\\n Camp: '+p.camp+'\\n Coût: $'+p.cout+' · CTR: '+p.ctrQs+' · LP: '+p.lp+(p.action?'\\n → '+p.action:'')+'\\n\\n';});
+body+='ACTIONS:\\n→ CTR bas → revoir headlines RSA\\n→ Pertinence faible → regrouper MC par intention\\n→ LP faible → améliorer cohérence annonce↔page';
+MailApp.sendEmail({to:CONFIG.EMAIL,subject:sub,body});
 }`;},
 
 pmax:(roas,tol,days,em,sh,n)=>{n=+n||1;return`// PMAX MONITOR v3.1 — Tommy Dubé · Cossette Media
@@ -1257,165 +1265,164 @@ pmax:(roas,tol,days,em,sh,n)=>{n=+n||1;return`// PMAX MONITOR v3.1 — Tommy Dub
 // Quality Score Tracker — confirmé en production). Fenêtre ajoutée.
 const CONFIG={EMAIL:'${em}',SHEET_ID:'${sh}',TARGET_ROAS:${roas},TOLERANCE:${tol},FENETRE_JOURS:${days},MAX_AJUST:10,NIVEAU:${n},COMPTE:AdsApp.currentAccount().getName(),TZ:'America/Toronto'};
 function main(){
-  const rapport=[],alertes=[];let ajust=0;
-  const q=\`SELECT campaign.name,campaign.id,campaign.target_roas.target_roas,metrics.cost_micros,metrics.conversions,metrics.conversions_value,metrics.impressions,metrics.clicks FROM campaign WHERE campaign.advertising_channel_type=PERFORMANCE_MAX AND campaign.status=ENABLED AND segments.date DURING LAST_${days}_DAYS\`;
-  const res=AdsApp.search(q);
-  while(res.hasNext()){
-    const row=res.next();
-    const cout=row.metrics.costMicros/1e6,val=row.metrics.conversionsValue,conv=row.metrics.conversions;
-    const roasReel=cout>0?val/cout*100:0,cpaReel=conv>0?cout/conv:0;
-    const min=CONFIG.TARGET_ROAS*(1-CONFIG.TOLERANCE/100),max=CONFIG.TARGET_ROAS*(1+CONFIG.TOLERANCE/100),ok=roasReel>=min&&roasReel<=max;
-    let action='';
-    if(CONFIG.NIVEAU>=2&&!ok&&cout>100&&conv>5){
-      try{
-        const it=AdsApp.campaigns().withIds([row.campaign.id]).get();
-        if(it.hasNext()){
-          const cam=it.next(),cur=cam.bidding().getTargetRoas();
-          if(cur>0){
-            const nr=roasReel<min?cur*(1-CONFIG.MAX_AJUST/100):cur*(1+CONFIG.MAX_AJUST/100);
-            cam.bidding().setTargetRoas(nr);
-            action='tROAS '+(roasReel<min?'-':'+')+CONFIG.MAX_AJUST+'% → '+(nr*100).toFixed(0)+'%';ajust++;
-          }
-        }
-      }catch(e){Logger.log('tROAS err: '+e.message);}
-    }
-    if(CONFIG.NIVEAU>=3&&roasReel>max*1.2&&cout>50&&conv>10){
-      try{
-        const it=AdsApp.campaigns().withIds([row.campaign.id]).get();
-        if(it.hasNext()){const cam=it.next(),b=cam.getBudget().getAmount();cam.getBudget().setAmount(b*1.1);action+=' · Budget +10%';ajust++;}
-      }catch(e){Logger.log('Budget err: '+e.message);}
-    }
-    rapport.push({camp:row.campaign.name.substring(0,70),roas:roasReel.toFixed(0)+'%',cpa:cpaReel>0?'$'+cpaReel.toFixed(2):'N/A',cout:'$'+cout.toFixed(2),conv:conv.toFixed(1),val:'$'+val.toFixed(2),statut:ok?'✅ Cible':roasReel<min?'🔴 Sous':'⚠️ Restrictif',action});
-    if(!ok&&cout>50)alertes.push({camp:row.campaign.name.substring(0,60),pb:'ROAS '+roasReel.toFixed(0)+'% vs cible ${roas}%±${tol}%',action});
-  }
-  Logger.log('PMax: '+rapport.length+' · Ajust: '+ajust);
-  if(AdsApp.getExecutionInfo().isPreview()){Logger.log('PREVIEW — aucun courriel/Sheet écrit (évite les doublons).');return;}
-  if(CONFIG.SHEET_ID!=='VOTRE_SHEET_ID')logSheet(rapport);
-  sendEmail(rapport,alertes,ajust);
+const rapport=[],alertes=[];let ajust=0;
+const q=\`SELECT campaign.name,campaign.id,campaign.target_roas.target_roas,metrics.cost_micros,metrics.conversions,metrics.conversions_value,metrics.impressions,metrics.clicks FROM campaign WHERE campaign.advertising_channel_type=PERFORMANCE_MAX AND campaign.status=ENABLED AND segments.date DURING LAST_${days}_DAYS\`;
+const res=AdsApp.search(q);
+while(res.hasNext()){
+const row=res.next();
+const cout=row.metrics.costMicros/1e6,val=row.metrics.conversionsValue,conv=row.metrics.conversions;
+const roasReel=cout>0?val/cout*100:0,cpaReel=conv>0?cout/conv:0;
+const min=CONFIG.TARGET_ROAS*(1-CONFIG.TOLERANCE/100),max=CONFIG.TARGET_ROAS*(1+CONFIG.TOLERANCE/100),ok=roasReel>=min&&roasReel<=max;
+let action='';
+if(CONFIG.NIVEAU>=2&&!ok&&cout>100&&conv>5){
+try{
+const it=AdsApp.campaigns().withIds([row.campaign.id]).get();
+if(it.hasNext()){
+const cam=it.next(),cur=cam.bidding().getTargetRoas();
+if(cur>0){
+const nr=roasReel<min?cur*(1-CONFIG.MAX_AJUST/100):cur*(1+CONFIG.MAX_AJUST/100);
+cam.bidding().setTargetRoas(nr);
+action='tROAS '+(roasReel<min?'-':'+')+CONFIG.MAX_AJUST+'% → '+(nr*100).toFixed(0)+'%';ajust++;
+}
+}
+}catch(e){Logger.log('tROAS err: '+e.message);}
+}
+if(CONFIG.NIVEAU>=3&&roasReel>max*1.2&&cout>50&&conv>10){
+try{
+const it=AdsApp.campaigns().withIds([row.campaign.id]).get();
+if(it.hasNext()){const cam=it.next(),b=cam.getBudget().getAmount();cam.getBudget().setAmount(b*1.1);action+=' · Budget +10%';ajust++;}
+}catch(e){Logger.log('Budget err: '+e.message);}
+}
+rapport.push({camp:row.campaign.name.substring(0,70),roas:roasReel.toFixed(0)+'%',cpa:cpaReel>0?'$'+cpaReel.toFixed(2):'N/A',cout:'$'+cout.toFixed(2),conv:conv.toFixed(1),val:'$'+val.toFixed(2),statut:ok?'✅ Cible':roasReel<min?'🔴 Sous':'⚠️ Restrictif',action});
+if(!ok&&cout>50)alertes.push({camp:row.campaign.name.substring(0,60),pb:'ROAS '+roasReel.toFixed(0)+'% vs cible ${roas}%±${tol}%',action});
+}
+Logger.log('PMax: '+rapport.length+' · Ajust: '+ajust);
+if(CONFIG.SHEET_ID!=='VOTRE_SHEET_ID')logSheet(rapport);
+sendEmail(rapport,alertes,ajust);
 }
 function logSheet(r){
-  try{
-    const ss=SpreadsheetApp.openById(CONFIG.SHEET_ID),d=new Date().toLocaleDateString('fr-CA');
-    let sh=ss.getSheetByName('PMax Monitor')||ss.insertSheet('PMax Monitor');
-    if(sh.getLastRow()===0)sh.appendRow(['Date','Campagne','ROAS réel','CPA réel','Coût','Conv.','Valeur','Statut','Action']);
-    r.forEach(x=>sh.appendRow([d,x.camp,x.roas,x.cpa,x.cout,x.conv,x.val,x.statut,x.action||'']));
-  }catch(err){Logger.log('Sheet: '+err.message);}
+try{
+const ss=SpreadsheetApp.openById(CONFIG.SHEET_ID),d=new Date().toLocaleDateString('fr-CA');
+let sh=ss.getSheetByName('PMax Monitor')||ss.insertSheet('PMax Monitor');
+if(sh.getLastRow()===0)sh.appendRow(['Date','Campagne','ROAS réel','CPA réel','Coût','Conv.','Valeur','Statut','Action']);
+r.forEach(x=>sh.appendRow([d,x.camp,x.roas,x.cpa,x.cout,x.conv,x.val,x.statut,x.action||'']));
+}catch(err){Logger.log('Sheet: '+err.message);}
 }
 function sendEmail(r,alertes,ajust){
-  const sub='[PMax Niv.${n}] '+CONFIG.COMPTE+' — '+r.length+' camp. · '+alertes.length+' alerte(s)'+(ajust?' · '+ajust+' ajust.':'');
-  let body=CONFIG.COMPTE+'\\nNiveau ${n} · ROAS cible: ${roas}%±${tol}%\\n'+new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ})+'\\n\\n';
-  if(CONFIG.NIVEAU>=2&&ajust>0)body+='✓ '+ajust+' ajustement(s) effectué(s) auto\\n\\n';
-  r.forEach(x=>{body+=x.statut+' · '+x.camp+'\\n  ROAS: '+x.roas+' · CPA: '+x.cpa+' · Coût: '+x.cout+(x.action?'\\n  → '+x.action:'')+'\\n\\n';});
-  body+='RÈGLES PMax:\\n→ Ne pas modifier les 14 premiers jours\\n→ Ajust. max ±10% espacé 14j min\\n→ OptScore < 50% = revoir asset groups';
-  MailApp.sendEmail({to:CONFIG.EMAIL,subject:sub,body});
+const sub='[PMax Niv.${n}] '+CONFIG.COMPTE+' — '+r.length+' camp. · '+alertes.length+' alerte(s)'+(ajust?' · '+ajust+' ajust.':'');
+let body=CONFIG.COMPTE+'\\nNiveau ${n} · ROAS cible: ${roas}%±${tol}%\\n'+new Date().toLocaleString('fr-CA',{timeZone:CONFIG.TZ})+'\\n\\n';
+if(CONFIG.NIVEAU>=2&&ajust>0)body+='✓ '+ajust+' ajustement(s) effectué(s) auto\\n\\n';
+r.forEach(x=>{body+=x.statut+' · '+x.camp+'\\n ROAS: '+x.roas+' · CPA: '+x.cpa+' · Coût: '+x.cout+(x.action?'\\n → '+x.action:'')+'\\n\\n';});
+body+='RÈGLES PMax:\\n→ Ne pas modifier les 14 premiers jours\\n→ Ajust. max ±10% espacé 14j min\\n→ OptScore < 50% = revoir asset groups';
+MailApp.sendEmail({to:CONFIG.EMAIL,subject:sub,body});
 }`;}
 };
 
 
 const ALERTS_DATA=[
-  {sev:'🔴',camp:'sem-non-brand-vins | FR',metric:'Budget',val:'$250 (max)',seuil:'$400 requis',action:'Augmenter à $400 — Limited by budget 6 semaines'},
-  {sev:'🔴',camp:'sem-non-brand-spiritueux | FR',metric:'Imp. Share',val:'22%',seuil:'> 50%',action:'IS très bas — augmenter budget ou enchère'},
-  {sev:'🟡',camp:'pmax-generique | estivale | FR',metric:'Opt. Score',val:'58%',seuil:'> 80%',action:'Ajouter vidéos + Customer Match dans asset groups'},
-  {sev:'🟡',camp:'sem-brand | generique | FR',metric:'Stratégie',val:'Max Clics',seuil:'Target IS',action:'Changer pour Target IS 90% position absolue'},
-  {sev:'🟡',camp:'sem-brand | generique | EN',metric:'Stratégie',val:'Max Clics',seuil:'Target IS',action:'Changer pour Target IS 90% position absolue'},
-  {sev:'🔵',camp:'shopping-fea | faible-en-alcool',metric:'Conv. Rate',val:'33%',seuil:'tROAS actif?',action:'Conv. Rate 33% → passer en Max Conv. Value maintenant'},
+{sev:'🔴',camp:'sem-non-brand-vins | FR',metric:'Budget',val:'$250 (max)',seuil:'$400 requis',action:'Augmenter à $400 — Limited by budget 6 semaines'},
+{sev:'🔴',camp:'sem-non-brand-spiritueux | FR',metric:'Imp. Share',val:'22%',seuil:'> 50%',action:'IS très bas — augmenter budget ou enchère'},
+{sev:'🟡',camp:'pmax-generique | estivale | FR',metric:'Opt. Score',val:'58%',seuil:'> 80%',action:'Ajouter vidéos + Customer Match dans asset groups'},
+{sev:'🟡',camp:'sem-brand | generique | FR',metric:'Stratégie',val:'Max Clics',seuil:'Target IS',action:'Changer pour Target IS 90% position absolue'},
+{sev:'🟡',camp:'sem-brand | generique | EN',metric:'Stratégie',val:'Max Clics',seuil:'Target IS',action:'Changer pour Target IS 90% position absolue'},
+{sev:'🔵',camp:'shopping-fea | faible-en-alcool',metric:'Conv. Rate',val:'33%',seuil:'tROAS actif?',action:'Conv. Rate 33% → passer en Max Conv. Value maintenant'},
 ];
 
 document.getElementById('btn-sim').addEventListener('click', function(){
-  const c=CLIENTS[CURR];
-  document.getElementById('alerts-tbody').innerHTML=ALERTS_DATA.map(a=>`
-    <tr class="${a.sev.includes('🔴')?'rw-d':a.sev.includes('🟡')?'rw-w':''}">
-      <td style="font-size:14px">${a.sev}</td>
-      <td style="font-size:11px;max-width:180px">${a.camp}</td>
-      <td>${a.metric}</td>
-      <td class="mc" style="color:${a.sev.includes('🔴')?'var(--red)':a.sev.includes('🟡')?'var(--orange)':'var(--blue)'}">${a.val}</td>
-      <td class="mc">${a.seuil}</td>
-      <td style="font-size:11px;color:var(--muted2)">${a.action}</td>
-      <td class="mc">${Math.floor(Math.random()*5+1)}h</td>
-    </tr>`).join('');
-  document.getElementById('perf-tbody').innerHTML=c.campaigns.slice(0,8).map(camp=>`
-    <tr>
-      <td style="font-size:11px;max-width:200px">${camp.name.substring(0,55)}</td>
-      <td><span class="tag ${TYPE_TAG[camp.type]||'t-gy'}" style="font-size:9px">${camp.type}</span></td>
-      <td class="mc">$${(camp.budget*6.2+Math.random()*40).toFixed(0)}</td>
-      <td class="mc">${Math.floor(Math.random()*40+5)}</td>
-      <td class="mc" style="color:var(--green)">$${(Math.random()*20+35).toFixed(2)}</td>
-      <td class="mc" style="color:var(--accent)">${(Math.random()*150+320).toFixed(0)}%</td>
-      <td class="mc">${(Math.random()*25+55).toFixed(0)}%</td>
-      <td style="font-size:11px">${Math.random()>.3?'✅ Stable':'⚠️ Surveiller'}</td>
-    </tr>`).join('');
-  const nb=ALERTS_DATA.filter(a=>a.sev.includes('🔴')).length;
-  document.getElementById('d-spend').textContent='$'+(Math.random()*15000+28000).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-  document.getElementById('d-cpa').textContent='$'+(Math.random()*8+40).toFixed(2);
-  document.getElementById('d-roas').textContent=(Math.random()*80+370).toFixed(0)+'%';
-  document.getElementById('d-is').textContent=(Math.random()*8+78).toFixed(0)+'%';
-  document.getElementById('d-alerts').textContent=nb;
-  document.getElementById('d-learn').textContent='2';
-  document.getElementById('sb-alerts').textContent=nb;
+const c=CLIENTS[CURR];
+document.getElementById('alerts-tbody').innerHTML=ALERTS_DATA.map(a=>`
+<tr class="${a.sev.includes('🔴')?'rw-d':a.sev.includes('🟡')?'rw-w':''}">
+<td style="font-size:14px">${a.sev}</td>
+<td style="font-size:11px;max-width:180px">${a.camp}</td>
+<td>${a.metric}</td>
+<td class="mc" style="color:${a.sev.includes('🔴')?'var(--red)':a.sev.includes('🟡')?'var(--orange)':'var(--blue)'}">${a.val}</td>
+<td class="mc">${a.seuil}</td>
+<td style="font-size:11px;color:var(--muted2)">${a.action}</td>
+<td class="mc">${Math.floor(Math.random()*5+1)}h</td>
+</tr>`).join('');
+document.getElementById('perf-tbody').innerHTML=c.campaigns.slice(0,8).map(camp=>`
+<tr>
+<td style="font-size:11px;max-width:200px">${camp.name.substring(0,55)}</td>
+<td><span class="tag ${TYPE_TAG[camp.type]||'t-gy'}" style="font-size:9px">${camp.type}</span></td>
+<td class="mc">$${(camp.budget*6.2+Math.random()*40).toFixed(0)}</td>
+<td class="mc">${Math.floor(Math.random()*40+5)}</td>
+<td class="mc" style="color:var(--green)">$${(Math.random()*20+35).toFixed(2)}</td>
+<td class="mc" style="color:var(--accent)">${(Math.random()*150+320).toFixed(0)}%</td>
+<td class="mc">${(Math.random()*25+55).toFixed(0)}%</td>
+<td style="font-size:11px">${Math.random()>.3?'✅ Stable':'⚠️ Surveiller'}</td>
+</tr>`).join('');
+const nb=ALERTS_DATA.filter(a=>a.sev.includes('🔴')).length;
+document.getElementById('d-spend').textContent='$'+(Math.random()*15000+28000).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+document.getElementById('d-cpa').textContent='$'+(Math.random()*8+40).toFixed(2);
+document.getElementById('d-roas').textContent=(Math.random()*80+370).toFixed(0)+'%';
+document.getElementById('d-is').textContent=(Math.random()*8+78).toFixed(0)+'%';
+document.getElementById('d-alerts').textContent=nb;
+document.getElementById('d-learn').textContent='2';
+document.getElementById('sb-alerts').textContent=nb;
 });
 
 document.getElementById('btn-clear').addEventListener('click', function(){
-  document.getElementById('alerts-tbody').innerHTML='<tr><td colspan="7" style="text-align:center;padding:16px;color:var(--muted)">Toutes les alertes acquittées ✓</td></tr>';
-  document.getElementById('d-alerts').textContent='0';
-  document.getElementById('sb-alerts').textContent='0';
+document.getElementById('alerts-tbody').innerHTML='<tr><td colspan="7" style="text-align:center;padding:16px;color:var(--muted)">Toutes les alertes acquittées ✓</td></tr>';
+document.getElementById('d-alerts').textContent='0';
+document.getElementById('sb-alerts').textContent='0';
 });
 
 // ══════════════════════════════════════════════════
 // RÈGLES AUTOMATISÉES
 // ══════════════════════════════════════════════════
 function renderRules(){
-  const rules=[
-    {title:'🔴 Pause annonces coût élevé sans conversion',freq:'Quotidienne 8h00',cond:'Cost > [CPA_CIBLE × 3] ET Conversions = 0 (30 derniers jours)',action:'Pause the ad',risk:'Modéré — vérifier tracking avant activation',note:'Protège contre les annonces qui brûlent le budget. Vérifier manuellement avant réactivation.',c:'var(--red)'},
-    {title:'🟡 Alerte budget 85% consommé',freq:'Toutes les heures',cond:'Today\'s spend / Daily budget > 0.85',action:'Send email notification',risk:'Faible — alerte seulement, aucune modification',note:'Email précoce pour réagir avant dépassement. Le Script Budget Monitor est plus puissant.',c:'var(--orange)'},
-    {title:'🟡 Alerte Impression Share Brand < 80%',freq:'Quotidienne 9h00',cond:'Search Impression Share < 80% (campagnes Brand — label = BRAND)',action:'Send email alert',risk:'Faible — alerte seulement',note:'Un concurrent qui monte en IS Brand = signal critique. Agir dans les 24h.',c:'var(--orange)'},
-    {title:'🟢 Augmenter budget si ROAS > cible × 1.5',freq:'Hebdomadaire Lundi 8h00',cond:'Conv. value / cost > [ROAS_CIBLE × 1.5] ET Clicks > 100 (7 derniers jours)',action:'Increase budget by 15%',risk:'Modéré — vérifier que le volume est réel, pas une anomalie tracking',note:'Scaler les campagnes qui surperforment. Plafonner à +15% par semaine.',c:'var(--green)'},
-    {title:'🔴 Pause mots-clés sans conv. > 60 jours',freq:'Hebdomadaire Dimanche 8h00',cond:'Conversions = 0 ET Cost > $100 ET Period > 60 days (campagnes conversion uniquement)',action:'Pause keyword',risk:'Élevé — bien filtrer par label pour n\'appliquer qu\'aux campagnes conversion',note:'Ne PAS appliquer aux campagnes Brand ou notoriété — KPI différents.',c:'var(--red)'},
-    {title:'🔵 Activer campagne saisonnière à date cible',freq:'Quotidienne 0h01',cond:'Date = [Date_Lancement_Promo]',action:'Enable campaign',risk:'Faible — vérifier annonces approuvées 48h avant activation',note:'Pour campagnes saisonnières. Mettre en place 48h avant pour éviter délais de diffusion.',c:'var(--blue)'},
-  ];
-  document.getElementById('rules-list').innerHTML=rules.map(r=>`
-    <div class="card" style="border-left:3px solid ${r.c};margin-bottom:10px">
-      <div class="card-body">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <div style="font-size:13px;font-weight:600">${r.title}</div>
-          <span class="tag t-gy">${r.freq}</span>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
-          <div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:uppercase;margin-bottom:2px">Condition</div>
-            <div style="font-family:var(--mono);font-size:10px;background:var(--surf2);padding:5px 8px;border-radius:3px">${r.cond}</div></div>
-          <div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:uppercase;margin-bottom:2px">Action</div>
-            <div style="font-family:var(--mono);font-size:10px;background:var(--surf2);padding:5px 8px;border-radius:3px">${r.action}</div></div>
-        </div>
-        <div style="font-size:11px;color:var(--muted2);margin-bottom:4px">${r.note}</div>
-        <div style="font-size:10px;font-family:var(--mono);color:${r.risk.startsWith('Élevé')?'var(--red)':r.risk.startsWith('Modéré')?'var(--orange)':'var(--green)'}">⚠ Risque: ${r.risk}</div>
-      </div>
-    </div>`).join('');
+const rules=[
+{title:'🔴 Pause annonces coût élevé sans conversion',freq:'Quotidienne 8h00',cond:'Cost > [CPA_CIBLE × 3] ET Conversions = 0 (30 derniers jours)',action:'Pause the ad',risk:'Modéré — vérifier tracking avant activation',note:'Protège contre les annonces qui brûlent le budget. Vérifier manuellement avant réactivation.',c:'var(--red)'},
+{title:'🟡 Alerte budget 85% consommé',freq:'Toutes les heures',cond:'Today\'s spend / Daily budget > 0.85',action:'Send email notification',risk:'Faible — alerte seulement, aucune modification',note:'Email précoce pour réagir avant dépassement. Le Script Budget Monitor est plus puissant.',c:'var(--orange)'},
+{title:'🟡 Alerte Impression Share Brand < 80%',freq:'Quotidienne 9h00',cond:'Search Impression Share < 80% (campagnes Brand — label = BRAND)',action:'Send email alert',risk:'Faible — alerte seulement',note:'Un concurrent qui monte en IS Brand = signal critique. Agir dans les 24h.',c:'var(--orange)'},
+{title:'🟢 Augmenter budget si ROAS > cible × 1.5',freq:'Hebdomadaire Lundi 8h00',cond:'Conv. value / cost > [ROAS_CIBLE × 1.5] ET Clicks > 100 (7 derniers jours)',action:'Increase budget by 15%',risk:'Modéré — vérifier que le volume est réel, pas une anomalie tracking',note:'Scaler les campagnes qui surperforment. Plafonner à +15% par semaine.',c:'var(--green)'},
+{title:'🔴 Pause mots-clés sans conv. > 60 jours',freq:'Hebdomadaire Dimanche 8h00',cond:'Conversions = 0 ET Cost > $100 ET Period > 60 days (campagnes conversion uniquement)',action:'Pause keyword',risk:'Élevé — bien filtrer par label pour n\'appliquer qu\'aux campagnes conversion',note:'Ne PAS appliquer aux campagnes Brand ou notoriété — KPI différents.',c:'var(--red)'},
+{title:'🔵 Activer campagne saisonnière à date cible',freq:'Quotidienne 0h01',cond:'Date = [Date_Lancement_Promo]',action:'Enable campaign',risk:'Faible — vérifier annonces approuvées 48h avant activation',note:'Pour campagnes saisonnières. Mettre en place 48h avant pour éviter délais de diffusion.',c:'var(--blue)'},
+];
+document.getElementById('rules-list').innerHTML=rules.map(r=>`
+<div class="card" style="border-left:3px solid ${r.c};margin-bottom:10px">
+<div class="card-body">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+<div style="font-size:13px;font-weight:600">${r.title}</div>
+<span class="tag t-gy">${r.freq}</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+<div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:uppercase;margin-bottom:2px">Condition</div>
+<div style="font-family:var(--mono);font-size:10px;background:var(--surf2);padding:5px 8px;border-radius:3px">${r.cond}</div></div>
+<div><div style="font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:uppercase;margin-bottom:2px">Action</div>
+<div style="font-family:var(--mono);font-size:10px;background:var(--surf2);padding:5px 8px;border-radius:3px">${r.action}</div></div>
+</div>
+<div style="font-size:11px;color:var(--muted2);margin-bottom:4px">${r.note}</div>
+<div style="font-size:10px;font-family:var(--mono);color:${r.risk.startsWith('Élevé')?'var(--red)':r.risk.startsWith('Modéré')?'var(--orange)':'var(--green)'}">⚠ Risque: ${r.risk}</div>
+</div>
+</div>`).join('');
 }
 
 // ══════════════════════════════════════════════════
 // VERTEX
 // ══════════════════════════════════════════════════
 function renderVertexPhases(){
-  const phases=[
-    {n:'Phase 1',t:'API Google Ads → BigQuery',tl:'Semaine 1-2',c:'var(--blue)',tasks:['Créer projet Google Cloud: cossette-sem-2026','Activer APIs: Google Ads + BigQuery + Vertex AI','Installer: pip install google-ads google-cloud-bigquery','Configurer google-ads.yaml avec credentials OAuth2 MCC','Script Python : export quotidien des métriques → BigQuery','Créer datasets BigQuery: saq_ads, teleqc_ads, generic_ads','Tester sur compte sandbox avant les comptes clients']},
-    {n:'Phase 2',t:'Vertex AI — Détection anomalies ML',tl:'Semaine 3-4',c:'var(--purple)',tasks:['Modèle time-series forecasting sur 90j historique BigQuery','Vertex AI AutoML Tabular: prédiction CPA/ROAS J+7','Pipeline: Cloud Scheduler → Vertex Pipeline → BigQuery → Alertes','Seuils dynamiques ML (plus précis que les seuils fixes des scripts)','Rapport Google Sheets automatique via Apps Script','Test A/B: alertes statiques vs alertes ML sur 30 jours']},
-    {n:'Phase 3',t:'Actions automatiques via API Google Ads',tl:'Mois 2',c:'var(--orange)',tasks:['Mode recommandation d\'abord — validation humaine obligatoire','Ajustements tROAS/tCPA: Vertex propose → Tommy valide → API applique','Pause automatique campagnes en dépassement critique (>100%)','Ajout négatifs (Search Terms Miner) → API Google Ads directement','Règle absolue: aucun changement > 15% sans validation humaine','Log TOUTES les modifications avec justification dans BigQuery (auditabilité)']},
-    {n:'Phase 4',t:'Reporting client automatisé',tl:'Mois 3',c:'var(--green)',tasks:['Looker Studio connecté à BigQuery: dashboard client temps réel','Rapport mensuel PDF généré automatiquement depuis template Bloc 5','Alertes Slack: webhook + Cloud Function pour événements critiques','QBR trimestriel: données pré-remplies depuis BigQuery','Rapport de valeur: économies temps + budget réalisées par les automations','Documentation onboarding nouveaux comptes clients Cossette']},
-  ];
-  document.getElementById('vertex-phases').innerHTML=phases.map(p=>`
-    <div style="display:flex;gap:10px;margin-bottom:10px">
-      <div style="min-width:80px;background:rgba(0,0,0,.3);border:1px solid ${p.c}44;border-radius:4px;padding:8px;text-align:center;flex-shrink:0">
-        <div style="font-family:var(--mono);font-size:8px;color:${p.c};text-transform:uppercase;letter-spacing:.1em">${p.n}</div>
-        <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:3px">${p.tl}</div>
-      </div>
-      <div style="flex:1">
-        <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:${p.c}">${p.t}</div>
-        <ul style="list-style:none;display:flex;flex-direction:column;gap:3px">
-          ${p.tasks.map(t=>`<li style="font-size:11px;color:var(--muted2);display:flex;gap:5px"><span style="color:${p.c};flex-shrink:0">→</span>${t}</li>`).join('')}
-        </ul>
-      </div>
-    </div>`).join('');
+const phases=[
+{n:'Phase 1',t:'API Google Ads → BigQuery',tl:'Semaine 1-2',c:'var(--blue)',tasks:['Créer projet Google Cloud: cossette-sem-2026','Activer APIs: Google Ads + BigQuery + Vertex AI','Installer: pip install google-ads google-cloud-bigquery','Configurer google-ads.yaml avec credentials OAuth2 MCC','Script Python : export quotidien des métriques → BigQuery','Créer datasets BigQuery: saq_ads, teleqc_ads, generic_ads','Tester sur compte sandbox avant les comptes clients']},
+{n:'Phase 2',t:'Vertex AI — Détection anomalies ML',tl:'Semaine 3-4',c:'var(--purple)',tasks:['Modèle time-series forecasting sur 90j historique BigQuery','Vertex AI AutoML Tabular: prédiction CPA/ROAS J+7','Pipeline: Cloud Scheduler → Vertex Pipeline → BigQuery → Alertes','Seuils dynamiques ML (plus précis que les seuils fixes des scripts)','Rapport Google Sheets automatique via Apps Script','Test A/B: alertes statiques vs alertes ML sur 30 jours']},
+{n:'Phase 3',t:'Actions automatiques via API Google Ads',tl:'Mois 2',c:'var(--orange)',tasks:['Mode recommandation d\'abord — validation humaine obligatoire','Ajustements tROAS/tCPA: Vertex propose → Tommy valide → API applique','Pause automatique campagnes en dépassement critique (>100%)','Ajout négatifs (Search Terms Miner) → API Google Ads directement','Règle absolue: aucun changement > 15% sans validation humaine','Log TOUTES les modifications avec justification dans BigQuery (auditabilité)']},
+{n:'Phase 4',t:'Reporting client automatisé',tl:'Mois 3',c:'var(--green)',tasks:['Looker Studio connecté à BigQuery: dashboard client temps réel','Rapport mensuel PDF généré automatiquement depuis template Bloc 5','Alertes Slack: webhook + Cloud Function pour événements critiques','QBR trimestriel: données pré-remplies depuis BigQuery','Rapport de valeur: économies temps + budget réalisées par les automations','Documentation onboarding nouveaux comptes clients Cossette']},
+];
+document.getElementById('vertex-phases').innerHTML=phases.map(p=>`
+<div style="display:flex;gap:10px;margin-bottom:10px">
+<div style="min-width:80px;background:rgba(0,0,0,.3);border:1px solid ${p.c}44;border-radius:4px;padding:8px;text-align:center;flex-shrink:0">
+<div style="font-family:var(--mono);font-size:8px;color:${p.c};text-transform:uppercase;letter-spacing:.1em">${p.n}</div>
+<div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:3px">${p.tl}</div>
+</div>
+<div style="flex:1">
+<div style="font-size:13px;font-weight:600;margin-bottom:6px;color:${p.c}">${p.t}</div>
+<ul style="list-style:none;display:flex;flex-direction:column;gap:3px">
+${p.tasks.map(t=>`<li style="font-size:11px;color:var(--muted2);display:flex;gap:5px"><span style="color:${p.c};flex-shrink:0">→</span>${t}</li>`).join('')}
+</ul>
+</div>
+</div>`).join('');
 
-  document.getElementById('vertex-code').textContent=`#!/usr/bin/env python3
+document.getElementById('vertex-code').textContent=`#!/usr/bin/env python3
 # ═══════════════════════════════════════════════════════
 # GOOGLE ADS API → BIGQUERY EXPORT
 # Tommy Dubé · Cossette Media · Phase 1
@@ -1427,125 +1434,125 @@ from google.ads.googleads.client import GoogleAdsClient
 from google.cloud import bigquery
 
 CONFIG = {
-    "GOOGLE_ADS_YAML": "google-ads.yaml",
-    "GCP_PROJECT":     "cossette-sem-2026",
-    "BQ_DATASET":      "google_ads_data",
-    "BQ_TABLE":        "campaigns_daily",
-    "CUSTOMER_IDS": [
-        "XXXXXXXXX",   # SAQ — remplacer par le vrai Customer ID
-        "YYYYYYYYY",   # Télé-Québec — remplacer
-    ],
-    "LOOKBACK_DAYS": 7,
+"GOOGLE_ADS_YAML": "google-ads.yaml",
+"GCP_PROJECT": "cossette-sem-2026",
+"BQ_DATASET": "google_ads_data",
+"BQ_TABLE": "campaigns_daily",
+"CUSTOMER_IDS": [
+"XXXXXXXXX", # SAQ — remplacer par le vrai Customer ID
+"YYYYYYYYY", # Télé-Québec — remplacer
+],
+"LOOKBACK_DAYS": 7,
 }
 
 def get_campaigns(ads_client, customer_id, start, end):
-    svc = ads_client.get_service("GoogleAdsService")
-    query = f"""
-        SELECT
-            campaign.id, campaign.name, campaign.status,
-            campaign.advertising_channel_type,
-            campaign.bidding_strategy_type,
-            metrics.impressions, metrics.clicks,
-            metrics.cost_micros, metrics.conversions,
-            metrics.conversions_value,
-            metrics.search_impression_share,
-            segments.date
-        FROM campaign
-        WHERE segments.date BETWEEN '{start}' AND '{end}'
-          AND campaign.status != 'REMOVED'
-        ORDER BY segments.date DESC, metrics.cost_micros DESC
-    """
-    rows = []
-    for batch in svc.search_stream(customer_id=str(customer_id), query=query):
-        for row in batch.results:
-            rows.append({
-                "date":             str(row.segments.date),
-                "customer_id":      str(customer_id),
-                "campaign_id":      str(row.campaign.id),
-                "campaign_name":    row.campaign.name,
-                "status":           row.campaign.status.name,
-                "channel_type":     row.campaign.advertising_channel_type.name,
-                "bidding_strategy": row.campaign.bidding_strategy_type.name,
-                "impressions":      row.metrics.impressions,
-                "clicks":           row.metrics.clicks,
-                "cost":             row.metrics.cost_micros / 1_000_000,
-                "conversions":      row.metrics.conversions,
-                "conv_value":       row.metrics.conversions_value,
-                "imp_share":        row.metrics.search_impression_share or 0,
-            })
-    return rows
+svc = ads_client.get_service("GoogleAdsService")
+query = f"""
+SELECT
+campaign.id, campaign.name, campaign.status,
+campaign.advertising_channel_type,
+campaign.bidding_strategy_type,
+metrics.impressions, metrics.clicks,
+metrics.cost_micros, metrics.conversions,
+metrics.conversions_value,
+metrics.search_impression_share,
+segments.date
+FROM campaign
+WHERE segments.date BETWEEN '{start}' AND '{end}'
+AND campaign.status != 'REMOVED'
+ORDER BY segments.date DESC, metrics.cost_micros DESC
+"""
+rows = []
+for batch in svc.search_stream(customer_id=str(customer_id), query=query):
+for row in batch.results:
+rows.append({
+"date": str(row.segments.date),
+"customer_id": str(customer_id),
+"campaign_id": str(row.campaign.id),
+"campaign_name": row.campaign.name,
+"status": row.campaign.status.name,
+"channel_type": row.campaign.advertising_channel_type.name,
+"bidding_strategy": row.campaign.bidding_strategy_type.name,
+"impressions": row.metrics.impressions,
+"clicks": row.metrics.clicks,
+"cost": row.metrics.cost_micros / 1_000_000,
+"conversions": row.metrics.conversions,
+"conv_value": row.metrics.conversions_value,
+"imp_share": row.metrics.search_impression_share or 0,
+})
+return rows
 
 def upload_bq(bq_client, rows, table_id):
-    if not rows:
-        print(f"  Aucune donnée pour {table_id}")
-        return
-    errors = bq_client.insert_rows_json(table_id, rows)
-    if errors:
-        print(f"  Erreurs BQ: {errors}")
-    else:
-        print(f"  {len(rows)} lignes → {table_id}")
+if not rows:
+print(f" Aucune donnée pour {table_id}")
+return
+errors = bq_client.insert_rows_json(table_id, rows)
+if errors:
+print(f" Erreurs BQ: {errors}")
+else:
+print(f" {len(rows)} lignes → {table_id}")
 
 def main():
-    print("=== EXPORT GOOGLE ADS → BIGQUERY ===")
-    ads = GoogleAdsClient.load_from_storage(CONFIG["GOOGLE_ADS_YAML"])
-    bq  = bigquery.Client(project=CONFIG["GCP_PROJECT"])
-    end   = date.today() - timedelta(days=1)
-    start = end - timedelta(days=CONFIG["LOOKBACK_DAYS"])
-    tbl   = f"{CONFIG['GCP_PROJECT']}.{CONFIG['BQ_DATASET']}.{CONFIG['BQ_TABLE']}"
+print("=== EXPORT GOOGLE ADS → BIGQUERY ===")
+ads = GoogleAdsClient.load_from_storage(CONFIG["GOOGLE_ADS_YAML"])
+bq = bigquery.Client(project=CONFIG["GCP_PROJECT"])
+end = date.today() - timedelta(days=1)
+start = end - timedelta(days=CONFIG["LOOKBACK_DAYS"])
+tbl = f"{CONFIG['GCP_PROJECT']}.{CONFIG['BQ_DATASET']}.{CONFIG['BQ_TABLE']}"
 
-    for cid in CONFIG["CUSTOMER_IDS"]:
-        print(f"\\nCompte: {cid}")
-        try:
-            rows = get_campaigns(ads, cid, start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d"))
-            print(f"  {len(rows)} lignes récupérées")
-            upload_bq(bq, rows, tbl)
-        except Exception as e:
-            print(f"  Erreur: {e}")
-    print("\\n=== TERMINÉ ===")
+for cid in CONFIG["CUSTOMER_IDS"]:
+print(f"\\nCompte: {cid}")
+try:
+rows = get_campaigns(ads, cid, start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d"))
+print(f" {len(rows)} lignes récupérées")
+upload_bq(bq, rows, tbl)
+except Exception as e:
+print(f" Erreur: {e}")
+print("\\n=== TERMINÉ ===")
 
 if __name__ == "__main__":
-    main()
+main()
 
 # PROCHAINES ÉTAPES:
 # 1. gcloud projects create cossette-sem-2026
 # 2. gcloud services enable googleads.googleapis.com bigquery.googleapis.com vertexai.googleapis.com
 # 3. bq mk --dataset cossette-sem-2026:google_ads_data
 # 4. Configurer google-ads.yaml avec credentials OAuth2
-# 5. python export_bq.py   (tester)
+# 5. python export_bq.py (tester)
 # 6. Déployer sur Cloud Run + Cloud Scheduler (quotidien 3h00)`;
 }
 
 document.getElementById('btn-copy-vertex').addEventListener('click', function(){
-  navigator.clipboard.writeText(document.getElementById('vertex-code').textContent).then(()=>{
-    this.textContent='✓ Copié!';
-    setTimeout(()=>this.textContent='📋 Copier',2000);
-  });
+navigator.clipboard.writeText(document.getElementById('vertex-code').textContent).then(()=>{
+this.textContent='✓ Copié!';
+setTimeout(()=>this.textContent='📋 Copier',2000);
+});
 });
 
 // ══════════════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════════════
 (function init(){
-  // Show only step 1
-  document.querySelectorAll('.csv-step').forEach((el,i)=>{ el.style.display=i===0?'block':'none'; });
-  // Init script panel
-  renderScriptPanel('budget');
-  renderRules();
-  renderVertexPhases();
-  updateSidebar('saq');
-  renderCampaigns('saq');
-  updateKpiRelevance();
-  // p-account change
-  document.getElementById('p-account').addEventListener('change', function(){
-    CURR=this.value;
-    applyClientToForm(CURR);
-    renderCampaigns(CURR);
-    document.querySelectorAll('[data-client]').forEach(i=>i.classList.toggle('active',i.dataset.client===CURR));
-    updateSidebar(CURR);
-    if (CURR_STEP === 3) renderKW();
-    if (CURR_STEP === 4) renderRSA();
-    if (CURR_STEP === 5) buildCSV();
-  });
+// Show only step 1
+document.querySelectorAll('.csv-step').forEach((el,i)=>{ el.style.display=i===0?'block':'none'; });
+// Init script panel
+renderScriptPanel('budget');
+renderRules();
+renderVertexPhases();
+updateSidebar('saq');
+renderCampaigns('saq');
+updateKpiRelevance();
+// p-account change
+document.getElementById('p-account').addEventListener('change', function(){
+CURR=this.value;
+applyClientToForm(CURR);
+renderCampaigns(CURR);
+document.querySelectorAll('[data-client]').forEach(i=>i.classList.toggle('active',i.dataset.client===CURR));
+updateSidebar(CURR);
+if (CURR_STEP === 3) renderKW();
+if (CURR_STEP === 4) renderRSA();
+if (CURR_STEP === 5) buildCSV();
+});
 })();
 
 </script>
